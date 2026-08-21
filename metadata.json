@@ -1,0 +1,6 @@
+{
+  "name": "Zabbot User Dashboard",
+  "description": "Yorùbá language learning dashboard with daily sparks, learning journeys, AI practice modules, leaderboard, flashcards, and progress tracking.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

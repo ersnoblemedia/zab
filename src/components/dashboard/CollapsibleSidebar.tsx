@@ -74,12 +74,12 @@ export default function CollapsibleSidebar({ onToggleCollapse }: CollapsibleSide
 
   const navItems = [
     { label: "Home", href: "/dashboard", icon: Home },
-    { label: "Journeys", href: "/app/journey/1", icon: Compass },
-    { label: "Steps & Practice", href: "/learn", icon: Footprints },
+    { label: "Journeys", href: "/journey/1", icon: Compass },
+    { label: "Steps & Practice", href: "/journey/1", icon: Footprints },
     { label: "AI Tutor (Ọ̀rẹ́)", href: "/ai/ore", icon: MessageSquare },
-    { label: "Achievements", href: "#achievements", icon: Trophy },
+    { label: "Achievements", href: "/achievements", icon: Trophy },
     { label: "Marketplace", href: "/marketplace", icon: ShoppingBag },
-    { label: "Payment & Plan", href: "#payment", icon: CreditCard },
+    { label: "Payment & Plan", href: "/pricing", icon: CreditCard },
     { label: "Admin Portal", href: "/admin", icon: ShieldCheck },
     { label: "Settings", href: "/settings", icon: Settings },
   ];
@@ -288,17 +288,21 @@ export default function CollapsibleSidebar({ onToggleCollapse }: CollapsibleSide
                 <p className="text-[10px] text-slate-400 font-medium truncate">All Tones & Lore</p>
               </div>
             </div>
-            <button className="w-full py-2 bg-white/15 hover:bg-white/20 text-white font-bold rounded-[12px] text-xs border border-white/20 transition-all backdrop-blur-md shadow-xs active:scale-96">
+            <Link
+              href="/pricing"
+              className="block text-center w-full py-2 bg-white/15 hover:bg-white/20 text-white font-bold rounded-[12px] text-xs border border-white/20 transition-all backdrop-blur-md shadow-xs active:scale-96"
+            >
               Upgrade
-            </button>
+            </Link>
           </div>
         ) : (
-          <button
+          <Link
+            href="/pricing"
             title="Upgrade to Zabbot Pro"
             className="w-full p-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white flex items-center justify-center transition-all shadow-sm active:scale-95 backdrop-blur-md"
           >
             <Crown size={18} className="text-white" />
-          </button>
+          </Link>
         )}
       </div>
 

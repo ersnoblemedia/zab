@@ -59,91 +59,33 @@ export function HeaderStreakCounter() {
       {/* MAIN STREAK BADGE CONTAINER */}
       <motion.button
         onClick={handleAchieveGoal}
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.96 }}
-        title="Click to log practice and trigger Daily Goal animation!"
-        className={`relative z-10 flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-2xl backdrop-blur-xl transition-all duration-300 border shadow-lg shrink-0 ${
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        title="Click to log practice and maintain your streak"
+        className={`relative z-10 flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl backdrop-blur-md transition-all duration-200 border shrink-0 text-xs font-bold ${
           triggerGlow
-            ? "bg-gradient-to-r from-amber-500/40 via-orange-500/40 to-yellow-400/40 border-[#FACC15] shadow-[#FACC15]/50 text-white"
+            ? "bg-amber-400/20 border-amber-400 text-amber-300 shadow-md shadow-amber-500/20"
             : goalAchieved
-            ? "bg-gradient-to-r from-emerald-500/20 via-amber-500/20 to-sky-500/20 border-emerald-400/50 text-white"
-            : "bg-white/10 hover:bg-white/20 border-white/15 text-slate-100"
+            ? "bg-emerald-500/15 border-emerald-400/30 text-emerald-300"
+            : "bg-white/5 hover:bg-white/10 border-white/10 text-slate-200"
         }`}
       >
-        {/* FRAMER MOTION FIRE ANIMATION */}
+        {/* Animated Flame Icon */}
         <div className="relative flex items-center justify-center shrink-0">
-          {/* Ambient Flame Glow behind icon */}
-          <motion.div
-            animate={{
-              scale: triggerGlow ? [1, 1.8, 1.3, 1.9, 1] : [1, 1.2, 1, 1.15, 1],
-              opacity: triggerGlow ? [0.6, 1, 0.8, 1, 0.6] : [0.4, 0.7, 0.4],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: triggerGlow ? 0.8 : 1.8,
-              ease: "easeInOut",
-            }}
-            className="absolute w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-orange-500 blur-md pointer-events-none"
+          <Flame
+            size={14}
+            className={`transition-colors duration-200 ${
+              triggerGlow || goalAchieved
+                ? "fill-amber-400 text-amber-400"
+                : "fill-orange-400 text-orange-400"
+            }`}
           />
-
-          {/* Animated Flame Icon */}
-          <motion.div
-            animate={{
-              scale: triggerGlow
-                ? [1, 1.45, 1.1, 1.5, 1]
-                : [1, 1.12, 0.95, 1.1, 1],
-              rotate: triggerGlow
-                ? [0, -12, 12, -18, 18, 0]
-                : [0, -6, 6, -3, 3, 0],
-              y: triggerGlow ? [0, -4, 0, -5, 0] : [0, -1, 1, 0],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: triggerGlow ? 0.6 : 2.2,
-              ease: "easeInOut",
-            }}
-            className="relative z-10 text-[#E8702A] flex items-center justify-center filter drop-shadow-[0_0_8px_rgba(232,112,42,0.8)]"
-          >
-            <Flame
-              size={18}
-              className={`transition-colors duration-300 sm:w-5 sm:h-5 ${
-                triggerGlow || goalAchieved
-                  ? "fill-[#FACC15] text-[#E8702A]"
-                  : "fill-[#E8702A] text-[#FACC15]"
-              }`}
-            />
-          </motion.div>
         </div>
 
-        {/* STREAK TEXT & PROGRESS INDICATOR */}
-        <div className="text-left leading-none shrink-0">
-          <div className="flex items-center gap-1">
-            <span className="text-[11px] sm:text-xs font-black text-white tracking-tight whitespace-nowrap">
-              {streak} Day Streak
-            </span>
-            {goalAchieved ? (
-              <CheckCircle2 size={12} className="text-emerald-400 shrink-0" />
-            ) : (
-              <Zap size={11} className="text-[#FACC15] fill-[#FACC15] shrink-0" />
-            )}
-          </div>
-          <div className="w-12 sm:w-16 h-1.5 bg-black/40 rounded-full mt-1 overflow-hidden border border-white/10 relative">
-            <motion.div
-              initial={{ width: "0%" }}
-              animate={{ width: `${dailyProgress}%` }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className={`h-full rounded-full ${
-                dailyProgress >= 100
-                  ? "bg-gradient-to-r from-[#FACC15] to-emerald-400"
-                  : "bg-gradient-to-r from-amber-500 to-orange-400"
-              }`}
-            />
-          </div>
-        </div>
-
-        {/* QUICK GOAL BADGE */}
-        <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-lg bg-black/40 text-amber-300 border border-amber-400/30 hidden md:inline-block shrink-0">
-          {dailyProgress >= 100 ? "Goal Met!" : `${dailyProgress}%`}
+        {/* STREAK TEXT */}
+        <span className="whitespace-nowrap">
+          <span>{streak}d</span>
+          <span className="hidden sm:inline"> streak</span>
         </span>
       </motion.button>
 

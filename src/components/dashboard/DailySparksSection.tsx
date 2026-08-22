@@ -17,8 +17,11 @@ import {
   List,
   Compass,
   CheckCircle2,
+  BellRing,
+  Sparkles,
 } from "lucide-react";
 import { PremiumScrollControls } from "@/components/ui/PremiumScrollControls";
+import { useMilestoneToast } from "@/context/MilestoneToastContext";
 
 export interface SparkItem {
   id: string;
@@ -117,6 +120,25 @@ export default function DailySparksSection({
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [savedQueue, setSavedQueue] = useState<Record<string, boolean>>({});
+  const [waitlistMap, setWaitlistMap] = useState<Record<string, boolean>>({});
+  const milestoneToast = useMilestoneToast();
+
+  const handleComingSoonClick = (spark: SparkItem, e?: React.MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    setWaitlistMap((prev) => ({ ...prev, [spark.id]: true }));
+    if (milestoneToast?.triggerMilestoneToast) {
+      milestoneToast.triggerMilestoneToast({
+        type: "quest",
+        title: "Joined Early Access Waitlist!",
+        subtitle: `You'll receive instant notification when "${spark.title}" goes live.`,
+        xp: 15,
+        iconName: "zap",
+      });
+    }
+  };
   const [activeIndex, setActiveIndex] = useState(0);
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -347,13 +369,32 @@ export default function DailySparksSection({
 
                   {/* FOOTER ACTIONS: PRIMARY CTA & BOOKMARK */}
                   <div className="flex items-center gap-2 pt-3 border-t border-slate-800/80 relative z-10">
-                    <Link
-                      href={`/journey/${spark.id}`}
-                      className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 shadow-[0_4px_14px_rgba(250,204,21,0.25)]"
-                    >
-                      <Play size={12} className="fill-current" />
-                      <span>Start Spark</span>
-                    </Link>
+                    {spark.isComingSoon ? (
+                      <button
+                        type="button"
+                        onClick={(e) => handleComingSoonClick(spark, e)}
+                        className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 border ${
+                          waitlistMap[spark.id]
+                            ? "bg-emerald-950/70 border-emerald-500/50 text-emerald-300"
+                            : "bg-slate-800 hover:bg-slate-700 text-amber-300 border-amber-400/30"
+                        }`}
+                      >
+                        {waitlistMap[spark.id] ? (
+                          <BellRing size={12} className="text-emerald-400" />
+                        ) : (
+                          <Sparkles size={12} className="text-amber-300" />
+                        )}
+                        <span>{waitlistMap[spark.id] ? "Waitlist Joined (+15 XP)" : "Notify Me On Release"}</span>
+                      </button>
+                    ) : (
+                      <Link
+                        href={`/journey/${spark.id}`}
+                        className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 shadow-[0_4px_14px_rgba(250,204,21,0.25)]"
+                      >
+                        <Play size={12} className="fill-current" />
+                        <span>Start Spark</span>
+                      </Link>
+                    )}
 
                     <button
                       type="button"
@@ -534,17 +575,36 @@ export default function DailySparksSection({
                           </div>
 
                           <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
-                            <Link
-                              href={spark.isComingSoon ? "#" : `/journey/${spark.id}`}
-                              className={`w-full sm:flex-1 py-3 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-96 ${
-                                spark.isComingSoon
-                                  ? "bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700"
-                                  : "bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-black"
-                              }`}
-                            >
-                              <Play size={15} className="fill-current" />
-                              <span>{spark.isComingSoon ? "Locked • Coming Soon" : "Start Spark"}</span>
-                            </Link>
+                            {spark.isComingSoon ? (
+                              <button
+                                type="button"
+                                onClick={(e) => handleComingSoonClick(spark, e)}
+                                className={`w-full sm:flex-1 py-3 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-96 border ${
+                                  waitlistMap[spark.id]
+                                    ? "bg-emerald-950/80 border-emerald-500/60 text-emerald-300"
+                                    : "bg-slate-800 hover:bg-slate-700 text-amber-300 border-amber-400/40"
+                                }`}
+                              >
+                                {waitlistMap[spark.id] ? (
+                                  <BellRing size={15} className="text-emerald-400" />
+                                ) : (
+                                  <Sparkles size={15} className="text-amber-300" />
+                                )}
+                                <span>
+                                  {waitlistMap[spark.id]
+                                    ? "Waitlist Joined (+15 XP) • Early Access Set"
+                                    : "Notify Me On Release • Early Access"}
+                                </span>
+                              </button>
+                            ) : (
+                              <Link
+                                href={`/journey/${spark.id}`}
+                                className="w-full sm:flex-1 py-3 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-96 bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-black"
+                              >
+                                <Play size={15} className="fill-current" />
+                                <span>Start Spark</span>
+                              </Link>
+                            )}
 
                             <button
                               type="button"

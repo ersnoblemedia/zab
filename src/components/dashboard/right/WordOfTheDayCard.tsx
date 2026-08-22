@@ -40,23 +40,22 @@ export function WordOfTheDayCard({ word }: WordOfTheDayProps) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/15 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.15)] text-white backdrop-blur-2xl transition-all duration-300">
-      {/* AMBIENT SPECULAR ACCENT */}
-      <div className="absolute top-0 right-0 w-44 h-44 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-0 inset-x-0 h-1/3 bg-gradient-to-b from-white/10 via-transparent to-transparent pointer-events-none rounded-t-[24px]" />
+    <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white backdrop-blur-xl transition-all duration-200">
+      {/* SUBTLE AMBIENT GLOW */}
+      <div className="absolute top-0 right-0 w-36 h-36 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" />
 
-      {/* HEADER: CLEAN iOS PILL BAR */}
+      {/* HEADER: CLEAN TITLE ROW */}
       <div className="flex items-center justify-between relative z-10 mb-3.5">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-amber-400/20 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0 shadow-xs">
-            <Crown size={13} className="text-amber-400" />
+          <div className="w-6 h-6 rounded-lg bg-white/10 border border-white/10 text-amber-300 flex items-center justify-center shrink-0">
+            <Crown size={12} className="text-amber-300" />
           </div>
-          <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
+          <span className="text-xs font-bold text-amber-300 tracking-tight">
             Word of the Day
           </span>
         </div>
 
-        <span className="text-[10px] font-semibold text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full backdrop-blur-sm shadow-xs">
+        <span className="text-[10px] font-semibold text-slate-400 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
           {displayCategory}
         </span>
       </div>
@@ -65,7 +64,7 @@ export function WordOfTheDayCard({ word }: WordOfTheDayProps) {
       <div className="relative z-10 flex items-center justify-between gap-4">
         <div className="space-y-1 min-w-0 flex-1">
           {/* YORUBA WORD */}
-          <h4 className="text-2xl font-extrabold text-white tracking-tight leading-none truncate">
+          <h4 className="text-2xl font-black text-white tracking-tight leading-none truncate">
             {displayWord}
           </h4>
 
@@ -76,7 +75,7 @@ export function WordOfTheDayCard({ word }: WordOfTheDayProps) {
 
           {/* PHONETIC PRONUNCIATION */}
           <div className="pt-0.5">
-            <span className="inline-block text-[11px] font-medium text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-md font-mono">
+            <span className="inline-block text-[11px] font-medium text-slate-400 bg-white/[0.04] border border-white/10 px-2 py-0.5 rounded-md font-mono">
               /{displayPhonetic}/
             </span>
           </div>
@@ -88,30 +87,29 @@ export function WordOfTheDayCard({ word }: WordOfTheDayProps) {
             type="button"
             onClick={() => setIsSaved(!isSaved)}
             aria-label={isSaved ? "Saved to notebook" : "Save word to notebook"}
-            className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-200 active:scale-90 border ${
+            className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-150 active:scale-95 border ${
               isSaved
-                ? "bg-amber-400/20 border-amber-400/40 text-amber-300 shadow-sm"
-                : "bg-white/5 hover:bg-white/15 border-white/10 text-slate-300 hover:text-white"
+                ? "bg-amber-400/20 border-amber-400/40 text-amber-300 shadow-xs"
+                : "bg-white/5 hover:bg-white/10 border-white/10 text-slate-400 hover:text-white"
             }`}
           >
-            {isSaved ? <Check size={16} className="text-amber-300 stroke-[2.5]" /> : <Bookmark size={16} />}
+            {isSaved ? <Check size={14} className="text-amber-300" /> : <Bookmark size={14} />}
           </button>
 
           <button
             type="button"
             onClick={handlePlay}
             aria-label="Listen to pronunciation"
-            className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md ${
+            className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-150 active:scale-95 ${
               isPlaying
-                ? "bg-amber-400 text-[#0A162B] scale-105 shadow-[0_0_18px_rgba(250,204,21,0.5)] font-bold"
-                : "bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/30"
+                ? "bg-amber-400 text-slate-950 shadow-xs font-bold"
+                : "bg-white/10 hover:bg-white/15 text-white border border-white/10"
             }`}
           >
             <Volume2
-              size={19}
-              strokeWidth={2.3}
-              className={`transition-transform duration-200 ${
-                isPlaying ? "animate-pulse scale-110 text-[#0A162B]" : "text-white"
+              size={15}
+              className={`transition-transform duration-150 ${
+                isPlaying ? "animate-pulse scale-105 text-slate-950" : "text-white"
               }`}
             />
           </button>

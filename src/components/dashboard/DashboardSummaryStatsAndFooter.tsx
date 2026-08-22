@@ -47,84 +47,101 @@ export default function DashboardSummaryStatsAndFooter() {
         ))}
       </div>
 
-      {/* ================= iOS REFINED FOOTER CARD ================= */}
-      <footer className="mt-8 mb-16 md:mb-6 rounded-[28px] bg-[#0C1935] border border-white/10 p-6 sm:p-8 md:p-10 text-slate-300 flex flex-col items-center text-center space-y-6 relative w-full max-w-full shadow-lg">
-        {/* TOP MASCOT & MOTIVATIONAL BADGE */}
-        <div className="relative z-10 flex flex-col items-center space-y-3">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/5 border border-white/10 p-2 flex items-center justify-center">
-            <Image
-              src="/Owe.png"
-              alt="Zabbot Owl Mascot"
-              width={52}
-              height={52}
-              className="object-contain"
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "/mascots/Owe.png";
-              }}
-            />
+      {/* ================= MINIMALIST DASHBOARD FOOTER ================= */}
+      <footer className="mt-8 mb-16 md:mb-6 rounded-2xl bg-[#0B1528]/80 border border-white/10 p-4 sm:p-5 text-slate-400 backdrop-blur-xl transition-all shadow-sm">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          {/* BRAND & MASCOT IMAGE */}
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 p-1 flex items-center justify-center shrink-0">
+              <Image
+                src="/Owe.png"
+                alt="Zabbot Mascot"
+                width={32}
+                height={32}
+                className="object-contain"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/mascots/Owe.png";
+                }}
+              />
+            </div>
+            <div className="text-left">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-black text-white tracking-tight">Zabbot</span>
+                <span className="text-[10px] text-amber-300/90 font-semibold">• Kọ́ Ẹ̀kọ́ Yorùbá</span>
+              </div>
+              <p className="text-[10px] text-slate-400">
+                Master spoken Yorùbá & cultural heritage
+              </p>
+            </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-slate-300">
-            <Star size={12} className="text-amber-400" />
-            <span>Kọ́ Ẹ̀kọ́ Yorùbá lóde òní • Learn Yorùbá Daily</span>
+          {/* COMPACT NAV LINKS */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-400">
+            <Link
+              href="/terms"
+              className="hover:text-white transition-colors"
+            >
+              Terms
+            </Link>
+            <span className="text-slate-700">•</span>
+            <Link
+              href="/privacy"
+              className="hover:text-white transition-colors"
+            >
+              Privacy
+            </Link>
+            <span className="text-slate-700">•</span>
+            <Link
+              href="/achievements"
+              className="hover:text-white transition-colors"
+            >
+              Badges
+            </Link>
+            <span className="text-slate-700">•</span>
+            <Link
+              href="/settings"
+              className="hover:text-white transition-colors"
+            >
+              Preferences
+            </Link>
           </div>
-        </div>
 
-        {/* LEGAL COPYRIGHT */}
-        <p className="relative z-10 text-xs sm:text-sm font-normal max-w-lg leading-relaxed text-slate-400 tracking-tight">
-          Copyright © {new Date().getFullYear()} Zabbot Inc. All Rights Reserved. Zabbot® is a registered trademark of Zabbot LLC.
-        </p>
+          {/* SOCIALS & COPYRIGHT */}
+          <div className="flex items-center gap-3 text-xs text-slate-400">
+            <div className="flex items-center gap-1.5">
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={13} />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram size={13} />
+              </a>
+              <a
+                href="#"
+                className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+                aria-label="Community"
+              >
+                <MessageSquare size={13} />
+              </a>
+            </div>
 
-        {/* iOS PILL NAVIGATION LINKS */}
-        <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
-          <Link
-            href="/terms"
-            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all"
-          >
-            Terms of Service
-          </Link>
-          <Link
-            href="/privacy"
-            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all"
-          >
-            Privacy Policy
-          </Link>
-        </div>
+            <span className="text-slate-700 hidden sm:inline">|</span>
 
-        {/* SOCIAL LINKS / GET IN TOUCH */}
-        <div className="relative z-10 pt-3 flex flex-col items-center gap-2.5 w-full max-w-xs border-t border-white/10">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-            Connect With Us
-          </span>
-          <div className="flex items-center justify-center gap-2.5">
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all active:scale-95"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={15} />
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all active:scale-95"
-              aria-label="Instagram"
-            >
-              <Instagram size={15} />
-            </a>
-            <a
-              href="https://slack.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all active:scale-95"
-              aria-label="Community"
-            >
-              <MessageSquare size={15} />
-            </a>
+            <span className="text-[11px] text-slate-400">
+              © {new Date().getFullYear()} Zabbot
+            </span>
           </div>
         </div>
       </footer>

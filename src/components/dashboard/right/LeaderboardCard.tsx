@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Trophy, Crown, Medal, Award, Flame, Zap, ArrowUp, ArrowDown } from "lucide-react";
+import { Trophy, Crown, Medal, Award, Flame, ArrowUp, ArrowDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface LeaderboardUser {
@@ -49,52 +49,51 @@ export default function LeaderboardCard() {
   const renderRank = (rank: number) => {
     if (rank === 1) {
       return (
-        <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 text-[#0A162B] font-black shadow-[0_0_10px_rgba(250,204,21,0.5)] flex items-center justify-center shrink-0">
-          <Crown size={14} className="fill-current text-[#0A162B]" />
+        <div className="w-6 h-6 rounded-lg bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30 flex items-center justify-center shrink-0">
+          <Crown size={13} className="text-amber-300" />
         </div>
       );
     }
     if (rank === 2) {
       return (
-        <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-slate-300 to-sky-200 text-[#0A162B] font-black shadow-[0_0_10px_rgba(186,230,253,0.4)] flex items-center justify-center shrink-0">
-          <Medal size={14} className="text-[#0A162B]" />
+        <div className="w-6 h-6 rounded-lg bg-slate-200/20 text-slate-200 font-bold border border-slate-200/30 flex items-center justify-center shrink-0">
+          <Medal size={13} />
         </div>
       );
     }
     if (rank === 3) {
       return (
-        <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-700 to-orange-400 text-white font-black shadow-[0_0_8px_rgba(249,115,22,0.3)] flex items-center justify-center shrink-0">
-          <Award size={14} className="text-white" />
+        <div className="w-6 h-6 rounded-lg bg-orange-500/20 text-orange-300 font-bold border border-orange-400/30 flex items-center justify-center shrink-0">
+          <Award size={13} />
         </div>
       );
     }
     return (
-      <div className="w-7 h-7 rounded-xl bg-white/5 text-slate-400 font-bold text-xs flex items-center justify-center shrink-0">
+      <div className="w-6 h-6 rounded-lg bg-white/[0.04] text-slate-400 font-semibold text-xs flex items-center justify-center shrink-0">
         {rank}
       </div>
     );
   };
 
   return (
-    <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/15 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.15)] text-white space-y-4 backdrop-blur-2xl transition-all duration-300">
-      {/* AMBIENT GLOW */}
-      <div className="absolute top-0 right-0 w-44 h-44 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-0 inset-x-0 h-1/3 bg-gradient-to-b from-white/10 via-transparent to-transparent pointer-events-none rounded-t-[24px]" />
+    <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white space-y-4 backdrop-blur-xl">
+      {/* SUBTLE AMBIENT GLOW */}
+      <div className="absolute top-0 right-0 w-36 h-36 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" />
 
-      {/* HEADER: CLEAN iOS TITLE ROW */}
+      {/* HEADER ROW */}
       <div className="flex items-center justify-between relative z-10">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-amber-400 text-[#0A162B] flex items-center justify-center font-bold shadow-xs">
-            <Trophy size={16} className="fill-current" />
+          <div className="w-8 h-8 rounded-xl bg-white/10 text-amber-300 border border-white/10 flex items-center justify-center font-bold">
+            <Trophy size={15} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold tracking-tight text-white leading-tight">
+              <h3 className="text-sm font-extrabold tracking-tight text-white leading-tight">
                 Leaderboard
               </h3>
-              <span className="flex items-center gap-1 text-[9px] font-bold text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>LIVE</span>
+              <span className="flex items-center gap-1 text-[9px] font-bold text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-1.5 py-0.2 rounded-full">
+                <span className="w-1 h-1 rounded-full bg-emerald-400" />
+                <span>Live</span>
               </span>
             </div>
             <p className="text-[10px] text-slate-400 font-medium">Yorùbá Champions Arena</p>
@@ -102,14 +101,14 @@ export default function LeaderboardCard() {
         </div>
 
         {/* TIER BADGE */}
-        <div className="flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-white/10 px-2.5 py-1 rounded-full border border-white/15 backdrop-blur-sm shadow-xs">
+        <div className="flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
           <Flame size={11} className="text-amber-400 fill-amber-400" />
           <span>Tier II</span>
         </div>
       </div>
 
-      {/* iOS SEGMENTED CONTROL TABS */}
-      <div className="relative z-10 flex p-1 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold">
+      {/* MINIMAL SEGMENTED CONTROL */}
+      <div className="relative z-10 flex p-0.5 rounded-xl bg-white/5 border border-white/10 text-xs">
         {(["today", "week", "allTime"] as const).map((tab) => {
           const labels = { today: "Today", week: "This Week", allTime: "All Time" };
           const isActive = activeTab === tab;
@@ -118,9 +117,9 @@ export default function LeaderboardCard() {
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 py-1.5 rounded-lg text-xs transition-all duration-200 text-center font-bold relative ${
+              className={`flex-1 py-1.5 rounded-lg text-xs transition-all duration-150 text-center font-bold ${
                 isActive
-                  ? "bg-amber-400 text-[#0A162B] shadow-sm"
+                  ? "bg-amber-400 text-slate-950 shadow-xs"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -130,28 +129,28 @@ export default function LeaderboardCard() {
         })}
       </div>
 
-      {/* iOS GROUPED INSET LIST (UNIFIED SURFACE WITH REFINED DIVIDERS) */}
-      <div className="relative z-10 rounded-2xl bg-white/5 border border-white/10 overflow-hidden divide-y divide-white/5 backdrop-blur-md">
+      {/* MINIMAL LIST ROW */}
+      <div className="relative z-10 rounded-xl bg-white/[0.03] border border-white/5 overflow-hidden divide-y divide-white/5">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 4 }}
+            initial={{ opacity: 0, y: 3 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.15 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={{ duration: 0.12 }}
             className="divide-y divide-white/5"
           >
             {list.map((item) => (
               <div
                 key={item.rank}
-                className={`px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors duration-150 ${
+                className={`px-3 py-2.5 flex items-center justify-between gap-3 transition-colors duration-150 ${
                   item.isCurrentUser
-                    ? "bg-amber-400/15 text-white"
-                    : "hover:bg-white/[0.04] text-slate-200"
+                    ? "bg-amber-400/10 text-white"
+                    : "hover:bg-white/[0.02] text-slate-200"
                 }`}
               >
                 {/* RANK & USER INFO */}
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0">
                   {renderRank(item.rank)}
 
                   <div className="min-w-0">
@@ -160,44 +159,40 @@ export default function LeaderboardCard() {
                         {item.name}
                       </span>
                       {item.isCurrentUser && (
-                        <span className="text-[9px] font-black uppercase text-[#0A162B] bg-amber-400 px-1.5 py-0.2 rounded-md shadow-xs">
-                          YOU
+                        <span className="text-[9px] font-bold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-1.5 py-0.2 rounded">
+                          You
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2 mt-0.5">
+                    <div className="flex items-center gap-2">
                       <span className="text-[10px] text-slate-400 font-medium truncate">
                         {item.tier}
                       </span>
                       {item.change === "up" && (
                         <span className="text-[9px] font-bold text-emerald-400 flex items-center">
-                          <ArrowUp size={10} className="stroke-[2.5]" /> +1
+                          <ArrowUp size={9} /> +1
                         </span>
                       )}
                       {item.change === "down" && (
                         <span className="text-[9px] font-bold text-rose-400 flex items-center">
-                          <ArrowDown size={10} className="stroke-[2.5]" /> -1
+                          <ArrowDown size={9} /> -1
                         </span>
                       )}
                     </div>
                   </div>
                 </div>
 
-                {/* XP SCORE PILL */}
-                <div className="flex items-center shrink-0">
+                {/* XP SCORE */}
+                <div className="text-right shrink-0">
                   <span
-                    className={`text-xs font-bold px-2.5 py-1 rounded-xl flex items-center gap-1 border ${
+                    className={`text-xs font-bold ${
                       item.isCurrentUser
-                        ? "bg-amber-400 text-[#0A162B] border-amber-300 shadow-xs font-extrabold"
-                        : "bg-white/5 text-amber-300 border-white/10"
+                        ? "text-amber-300 font-extrabold"
+                        : "text-slate-300"
                     }`}
                   >
-                    <Zap
-                      size={11}
-                      className={item.isCurrentUser ? "fill-[#0A162B] text-[#0A162B]" : "fill-amber-400 text-amber-400"}
-                    />
-                    {item.points.toLocaleString()} XP
+                    {item.points.toLocaleString()} <span className="text-[10px] text-slate-400 font-medium">XP</span>
                   </span>
                 </div>
               </div>

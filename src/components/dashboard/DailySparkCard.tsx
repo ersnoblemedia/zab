@@ -1,17 +1,35 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, Clock, Zap, Gem } from "lucide-react";
+import { Play, Clock, Zap, Gem, Sparkles, BellRing } from "lucide-react";
 import { motion } from "framer-motion";
 import { SparkItem } from "./DailySparksSection";
+import { useMilestoneToast } from "@/context/MilestoneToastContext";
 
 interface DailySparkCardProps {
   spark: SparkItem;
 }
 
 export default function DailySparkCard({ spark }: DailySparkCardProps) {
+  const [waitlistJoined, setWaitlistJoined] = useState(false);
+  const milestoneToast = useMilestoneToast();
+
+  const handleComingSoonClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setWaitlistJoined(true);
+    if (milestoneToast?.triggerMilestoneToast) {
+      milestoneToast.triggerMilestoneToast({
+        type: "quest",
+        title: "Joined Waitlist!",
+        subtitle: `You'll be first to access "${spark.title}" on release.`,
+        xp: 10,
+        iconName: "zap",
+      });
+    }
+  };
+
   return (
     <motion.div
       whileHover={{ y: -6, scale: 1.02 }}
@@ -33,9 +51,9 @@ export default function DailySparkCard({ spark }: DailySparkCardProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#1A366F] via-[#1A366F]/40 to-black/30" />
 
         {/* 3D FLOATING PLAY BUTTON */}
-        {!spark.isComingSoon && (
+        {!spark.isComingSoon ? (
           <Link
-            href={`/learn?spark=${spark.id}`}
+            href={`/journey/${spark.id}`}
             className="absolute inset-0 flex items-center justify-center"
           >
             <motion.div
@@ -46,15 +64,20 @@ export default function DailySparkCard({ spark }: DailySparkCardProps) {
               <Play size={22} className="fill-current ml-0.5" />
             </motion.div>
           </Link>
-        )}
-
-        {/* COMING SOON OVERLAY */}
-        {spark.isComingSoon && (
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center">
-            <span className="bg-[#FACC15] text-[#1A366F] font-black text-xs px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg border border-white/30">
-              Coming Soon
+        ) : (
+          <button
+            type="button"
+            onClick={handleComingSoonClick}
+            className="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2 p-4 group/lock cursor-pointer transition-all hover:bg-black/75"
+          >
+            <span className="bg-[#FACC15] text-[#1A366F] font-black text-xs px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg border border-white/30 group-hover/lock:scale-105 transition-transform flex items-center gap-1.5">
+              {waitlistJoined ? <BellRing size={13} className="text-emerald-700 animate-bounce" /> : <Sparkles size={13} />}
+              {waitlistJoined ? "Waitlist Joined!" : "Coming Soon"}
             </span>
-          </div>
+            <span className="text-[11px] font-semibold text-slate-200 text-center opacity-90 group-hover/lock:text-white">
+              {waitlistJoined ? "Notification enabled (+10 XP)" : "Click to get notified on release"}
+            </span>
+          </button>
         )}
 
         {/* TOP SPARK BADGE */}

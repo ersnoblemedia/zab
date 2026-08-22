@@ -454,81 +454,78 @@ export function FlashCardsCard() {
       {/* =========================================================================
           PRIMARY SIDEBAR FLASHCARD CARD (GAMIFIED WIDGET)
          ========================================================================= */}
-      <div className="relative overflow-hidden rounded-[28px] bg-slate-950/90 sm:bg-slate-900/90 border border-slate-800/90 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.12)] text-white space-y-4 backdrop-blur-2xl transition-all duration-300 group/widget">
-        
-        {/* AMBIENT ARCADE GLOW BLOBS */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-0 inset-x-0 h-1/3 bg-gradient-to-b from-white/10 via-transparent to-transparent pointer-events-none rounded-t-[28px]" />
+      <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white space-y-4 backdrop-blur-xl transition-all duration-200">
+        {/* SUBTLE AMBIENT GLOW */}
+        <div className="absolute top-0 right-0 w-36 h-36 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* HEADER: TITLE, STREAK & FULLSCREEN TRIGGER */}
         <div className="flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-amber-400 via-amber-300 to-yellow-200 text-slate-950 flex items-center justify-center font-black shadow-[0_0_15px_rgba(250,204,21,0.4)]">
-              <Layers size={18} />
+            <div className="w-8 h-8 rounded-xl bg-white/10 text-amber-300 border border-white/10 flex items-center justify-center font-bold">
+              <Layers size={15} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-black tracking-tight text-white leading-tight">
+                <h3 className="text-sm font-extrabold tracking-tight text-white leading-tight">
                   Vocab Arena
                 </h3>
                 {streak >= 3 && (
-                  <span className="text-[10px] font-black uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 px-2 py-0.5 rounded-full flex items-center gap-1 animate-pulse">
-                    <Flame size={10} className="fill-current" />
+                  <span className="text-[9px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 px-1.5 py-0.2 rounded-full flex items-center gap-1">
+                    <Flame size={10} className="fill-amber-400 text-amber-400" />
                     {streak}x
                   </span>
                 )}
               </div>
-              <p className="text-[10px] text-slate-400 font-semibold">
+              <p className="text-[10px] text-slate-400 font-medium">
                 {masteredCount}/{EXTENDED_FLASHCARD_DECK.length} Mastered • {currentCard.category}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <button
               onClick={() => setSoundEnabled((prev) => !prev)}
-              title={soundEnabled ? "Mute Arcade SFX" : "Enable Arcade SFX"}
-              className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-amber-300 border border-slate-700/80 transition-all text-xs"
+              title={soundEnabled ? "Mute SFX" : "Enable SFX"}
+              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-colors text-xs"
             >
-              {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
             </button>
             <button
               onClick={() => setIsArenaOpen(true)}
-              title="Expand Fullscreen Arcade Arena"
-              className="p-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-black shadow-sm transition-all active:scale-95 flex items-center gap-1 text-xs"
+              title="Expand Arena"
+              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 font-bold transition-colors flex items-center gap-1 text-xs"
             >
-              <Maximize2 size={13} />
-              <span className="hidden sm:inline">Arena</span>
+              <Maximize2 size={12} />
+              <span className="hidden sm:inline text-[11px]">Arena</span>
             </button>
           </div>
         </div>
 
-        {/* MODE SWITCHER PILLS */}
-        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-950/80 border border-slate-800/90 relative z-10">
+        {/* MINIMAL SEGMENTED MODE SWITCHER */}
+        <div className="flex p-0.5 rounded-xl bg-white/5 border border-white/10 text-xs relative z-10">
           <button
             onClick={() => {
               setGameMode("practice");
               setIsBlitzActive(false);
             }}
-            className={`py-1.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-150 flex items-center justify-center gap-1.5 ${
               gameMode === "practice"
-                ? "bg-amber-400 text-slate-950 shadow-md"
+                ? "bg-amber-400 text-slate-950 shadow-xs"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Sparkles size={12} />
+            <Sparkles size={11} />
             <span>Practice</span>
           </button>
           <button
             onClick={startBlitzRun}
-            className={`py-1.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-150 flex items-center justify-center gap-1.5 ${
               gameMode === "blitz"
-                ? "bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 shadow-md font-black"
+                ? "bg-amber-400 text-slate-950 shadow-xs"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Timer size={12} />
+            <Timer size={11} />
             <span>Blitz 30s</span>
           </button>
         </div>
@@ -537,17 +534,17 @@ export function FlashCardsCard() {
         <AnimatePresence>
           {comboToast && (
             <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.9 }}
-              className="relative z-20 py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-300 text-slate-950 text-xs font-black text-center shadow-[0_0_20px_rgba(250,204,21,0.5)]"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              className="relative z-20 py-1.5 px-3 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold text-center shadow-xs"
             >
               {comboToast}
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* 3D GAMIFIED INTERACTIVE FLIP CARD */}
+        {/* INTERACTIVE FLIP CARD */}
         <div
           onClick={handleFlipCard}
           className="relative z-10 cursor-pointer select-none group/card perspective-1000"
@@ -558,8 +555,8 @@ export function FlashCardsCard() {
               key={p.id}
               initial={{ opacity: 1, scale: 1, x: 0, y: 0 }}
               animate={{ opacity: 0, scale: 0.2, x: p.x, y: p.y }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="absolute top-1/2 left-1/2 w-2.5 h-2.5 rounded-full z-30 pointer-events-none"
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="absolute top-1/2 left-1/2 w-2 h-2 rounded-full z-30 pointer-events-none"
               style={{ backgroundColor: p.color }}
             />
           ))}
@@ -570,19 +567,16 @@ export function FlashCardsCard() {
               initial={{ rotateY: 90, opacity: 0 }}
               animate={{ rotateY: 0, opacity: 1 }}
               exit={{ rotateY: -90, opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className={`p-5 rounded-2xl border transition-all duration-300 shadow-xl min-h-[160px] flex flex-col justify-between relative overflow-hidden ${
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className={`p-4 rounded-xl border transition-all duration-200 min-h-[150px] flex flex-col justify-between relative overflow-hidden ${
                 isCardMastered
-                  ? "bg-slate-900/90 border-emerald-500/40 ring-1 ring-emerald-500/20"
-                  : "bg-[#0E1726] hover:bg-[#132035] border-slate-700/80 hover:border-amber-400/50"
+                  ? "bg-white/[0.06] border-emerald-500/30"
+                  : "bg-white/[0.04] hover:bg-white/[0.07] border-white/10 hover:border-white/20"
               }`}
             >
-              {/* METALLIC CARD REFLECTION SHEEN */}
-              <div className="absolute top-0 inset-x-0 h-1/2 bg-gradient-to-b from-white/10 via-white/5 to-transparent pointer-events-none" />
-
               {/* TOP CARD METRICS ROW */}
               <div className="flex items-center justify-between relative z-10">
-                <span className="text-[10px] font-black text-amber-300 bg-amber-400/20 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-md">
                   {currentCard.category}
                 </span>
 
@@ -591,15 +585,15 @@ export function FlashCardsCard() {
                     type="button"
                     onClick={handlePlayAudio}
                     title="Audio Pronunciation"
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all ${
+                    className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
                       isPlayingAudio
-                        ? "bg-amber-400 text-slate-950 shadow-[0_0_12px_rgba(250,204,21,0.8)]"
-                        : "bg-slate-800 hover:bg-slate-700 text-white border border-slate-700"
+                        ? "bg-amber-400 text-slate-950"
+                        : "bg-white/10 hover:bg-white/20 text-white"
                     }`}
                   >
-                    <Volume2 size={13} className={isPlayingAudio ? "animate-pulse" : ""} />
+                    <Volume2 size={12} className={isPlayingAudio ? "animate-pulse" : ""} />
                   </button>
-                  <span className="text-[10px] font-black text-emerald-400 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-bold text-amber-300 bg-amber-400/10 border border-amber-400/20 px-1.5 py-0.5 rounded-md">
                     +{currentCard.xp} XP
                   </span>
                 </div>
@@ -608,15 +602,15 @@ export function FlashCardsCard() {
               {/* CARD CENTER WORD / TRANSLATION */}
               {!flipped ? (
                 <div className="text-center py-2 space-y-1 relative z-10">
-                  <h4 className="text-2xl font-black text-white tracking-tight drop-shadow-md">
+                  <h4 className="text-2xl font-black text-white tracking-tight">
                     {currentCard.yoruba}
                   </h4>
-                  <p className="text-[11px] font-semibold text-slate-300 font-mono">
+                  <p className="text-[11px] font-medium text-slate-300 font-mono">
                     /{currentCard.phonetic}/
                   </p>
-                  <p className="text-[10px] font-extrabold text-amber-400 pt-1 flex items-center justify-center gap-1">
-                    <RotateCw size={10} className="animate-spin-slow" />
-                    <span>Tap or Press Space to Flip</span>
+                  <p className="text-[10px] font-bold text-slate-400 pt-1 flex items-center justify-center gap-1">
+                    <RotateCw size={10} />
+                    <span>Tap to flip</span>
                   </p>
                 </div>
               ) : (
@@ -624,11 +618,11 @@ export function FlashCardsCard() {
                   <h4 className="text-xl font-black text-amber-300 tracking-tight">
                     {currentCard.english}
                   </h4>
-                  <p className="text-[11px] font-semibold text-slate-200">
-                    Tone: <span className="text-amber-200 font-extrabold">{currentCard.tones}</span>
+                  <p className="text-[11px] font-medium text-slate-300">
+                    Tone: <span className="text-amber-200 font-bold">{currentCard.tones}</span>
                   </p>
                   {currentCard.exampleSentence && (
-                    <p className="text-[10px] font-medium text-slate-300 italic line-clamp-1 pt-0.5">
+                    <p className="text-[10px] text-slate-400 italic line-clamp-1 pt-0.5">
                       "{currentCard.exampleSentence}"
                     </p>
                   )}
@@ -636,18 +630,18 @@ export function FlashCardsCard() {
               )}
 
               {/* CARD BOTTOM GRADING BAR */}
-              <div className="flex items-center justify-between pt-2.5 border-t border-slate-800 relative z-10 text-xs">
+              <div className="flex items-center justify-between pt-2 border-t border-white/5 relative z-10 text-xs">
                 <button
                   type="button"
                   onClick={(e) => handleGradeCard("mastered", e)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-extrabold transition-all active:scale-95 ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all active:scale-95 ${
                     isCardMastered
-                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-                      : "text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700"
+                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                      : "text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10"
                   }`}
                 >
                   <CheckCircle2
-                    size={13}
+                    size={12}
                     className={isCardMastered ? "text-emerald-400 fill-emerald-400/20" : "text-slate-400"}
                   />
                   <span>{isCardMastered ? "Mastered" : "Mark Master"}</span>
@@ -668,19 +662,22 @@ export function FlashCardsCard() {
           </AnimatePresence>
         </div>
 
-        {/* ARCADE STATS FOOTER */}
-        <div className="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-slate-950/80 border border-slate-800/90 text-center relative z-10">
+        {/* MINIMAL STATS FOOTER */}
+        <div className="grid grid-cols-3 gap-2 py-2 px-3 rounded-xl bg-white/[0.03] border border-white/5 text-center relative z-10">
           <div>
-            <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider block">XP Score</span>
-            <span className="text-xs font-black text-amber-400">{scoreXp} XP</span>
+            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">XP Score</span>
+            <span className="text-xs font-bold text-amber-300">{scoreXp} XP</span>
           </div>
-          <div className="border-l border-slate-800">
-            <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider block">Best Streak</span>
-            <span className="text-xs font-black text-orange-400">{bestStreak}🔥</span>
+          <div className="border-x border-white/10 px-1">
+            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Best Streak</span>
+            <span className="text-xs font-bold text-orange-400 flex items-center justify-center gap-1">
+              <Flame size={10} className="fill-orange-400" />
+              {bestStreak}
+            </span>
           </div>
-          <div className="border-l border-slate-800">
-            <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider block">Mastery</span>
-            <span className="text-xs font-black text-emerald-400">
+          <div>
+            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Mastery</span>
+            <span className="text-xs font-bold text-emerald-400">
               {Math.round((masteredCount / EXTENDED_FLASHCARD_DECK.length) * 100)}%
             </span>
           </div>
@@ -696,7 +693,7 @@ export function FlashCardsCard() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-3xl flex flex-col justify-between p-4 sm:p-8 overflow-y-auto"
+            className="fixed inset-0 z-[150] bg-slate-950/95 backdrop-blur-3xl flex flex-col justify-between p-4 sm:p-8 overflow-y-auto"
           >
             {/* ARENA BACKGROUND GLOW EFFECTS */}
             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-amber-500/20 via-indigo-500/15 to-purple-500/15 rounded-full blur-3xl pointer-events-none" />

@@ -3,18 +3,7 @@ import { ContentStatus } from "@prisma/client";
 import DashboardTopHeader from "@/components/dashboard/DashboardTopHeader";
 import CelestialSkyBackground from "@/components/dashboard/CelestialSkyBackground";
 import DashboardLayoutWrapper from "@/components/dashboard/DashboardLayoutWrapper";
-import WordOfTheDayCard from "@/components/dashboard/right/WordOfTheDayCard";
-import FlashCardsCard from "@/components/dashboard/right/FlashCardsCard";
-import LeaderboardCard from "@/components/dashboard/right/LeaderboardCard";
-import AchievementsBadgeWidget from "@/components/dashboard/right/AchievementsBadgeWidget";
-import DailyActivityGraph from "@/components/dashboard/right/DailyActivityGraph";
-import DailySparksSection from "@/components/dashboard/DailySparksSection";
-import LearningJourneysSection from "@/components/dashboard/LearningJourneysSection";
-import InteractiveFeaturesGrid from "@/components/dashboard/InteractiveFeaturesGrid";
-import GamificationDashboardWidget from "@/components/dashboard/GamificationDashboardWidget";
-import DashboardSummaryStatsAndFooter from "@/components/dashboard/DashboardSummaryStatsAndFooter";
-import ContinueLearningCard from "@/components/dashboard/ui/ContinueLearningCard";
-import QuickActionRail from "@/components/dashboard/ui/QuickActionRail";
+import IosDashboardHub from "@/components/dashboard/IosDashboardHub";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
@@ -98,36 +87,9 @@ export default async function DashboardPage() {
         </CelestialSkyBackground>
       }
     >
-      {/* ================= MAIN CONTENT ================= */}
-      <main className="max-w-[1500px] mx-auto px-4 md:px-8 py-6 space-y-8">
-        {/* PRIMARY LEARNING ANCHOR (CONTINUE LEARNING HERO) */}
-        <ContinueLearningCard journey={journeys?.[0]} />
-
-        {/* QUICK PRACTICE SHORTCUTS RAIL */}
-        <QuickActionRail firstSparkId={sparks?.[0]?.id} />
-
-        {/* MAIN DASHBOARD GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* PRIMARY CONTENT COLUMN (8 cols) */}
-          <section className="lg:col-span-8 space-y-8">
-            <GamificationDashboardWidget />
-            <DailySparksSection sparks={sparks} />
-            <LearningJourneysSection journeys={journeys} />
-            <InteractiveFeaturesGrid />
-          </section>
-
-          {/* SECONDARY SIDEBAR COLUMN (4 cols) */}
-          <aside className="lg:col-span-4 space-y-6">
-            <WordOfTheDayCard word={word} />
-            <DailyActivityGraph />
-            <AchievementsBadgeWidget />
-            <FlashCardsCard />
-            <LeaderboardCard />
-          </aside>
-        </div>
-
-        {/* SUMMARY STATS & FOOTER */}
-        <DashboardSummaryStatsAndFooter />
+      {/* ================= MAIN CONTENT (iOS MINIMAL UNCLUTTERED HUB) ================= */}
+      <main className="max-w-[1500px] mx-auto px-4 md:px-8 py-6">
+        <IosDashboardHub sparks={sparks} journeys={journeys} word={word} />
       </main>
     </DashboardLayoutWrapper>
   );

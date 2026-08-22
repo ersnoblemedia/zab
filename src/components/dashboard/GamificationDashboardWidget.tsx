@@ -44,7 +44,7 @@ export default function GamificationDashboardWidget() {
       title: "Complete 2 Daily Yorùbá Sparks",
       rewardXP: 50,
       completed: true,
-      actionUrl: "/learn",
+      actionUrl: "/journey/say-hello",
       category: "Sparks",
     },
     {

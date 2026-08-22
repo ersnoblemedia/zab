@@ -28,6 +28,7 @@ export default function DashboardTopHeader() {
   const userName = session?.user?.name || "Bola";
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [lang, setLang] = useState("EN");
   const [timeGreeting, setTimeGreeting] = useState<{ label: string; isDay: boolean }>({
     label: "Káàlẹ̀",
@@ -46,53 +47,66 @@ export default function DashboardTopHeader() {
   }, []);
 
   return (
-    <header className="w-full bg-slate-950/40 backdrop-blur-md text-white py-3 px-4 md:px-8 border-b border-white/15 shadow-xl relative z-40">
+    <header className="w-full bg-slate-950/40 backdrop-blur-md text-white py-2.5 px-3 sm:px-4 md:px-8 border-b border-white/10 relative z-40 overflow-hidden">
       <div className="max-w-[1500px] mx-auto">
-        {/* ================= MAIN HEADER & SEARCH ROW ================= */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* MOBILE HAMBURGER ROW & DASHBOARD BREADCRUMB / TITLE */}
-          <div className="flex items-center justify-between w-full md:w-auto gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-black text-sky-400 uppercase tracking-widest hidden md:inline">
-                Dashboard
-              </span>
-              {/* Mobile Title */}
-              <Link href="/" title="Go to Homepage" className="text-lg font-black text-white md:hidden hover:text-sky-300 transition-colors">
-                Zabbot
-              </Link>
-            </div>
-
-            {/* HAMBURGER TOGGLE BUTTON (MOBILE ONLY) */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-all shadow-md active:scale-95"
-              aria-label="Toggle menu"
+        {/* ================= MAIN HEADER ROW ================= */}
+        <div className="flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
+          
+          {/* LEFT: BRAND LOGO / TITLE */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span className="text-xs font-bold tracking-wider text-slate-400 uppercase hidden md:inline">
+              Dashboard
+            </span>
+            <Link
+              href="/"
+              title="Go to Homepage"
+              className="relative w-24 sm:w-28 h-8 md:hidden hover:opacity-90 transition-opacity flex items-center shrink-0"
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+              <Image
+                src="/zabbot-logo_white.svg"
+                alt="Zabbot Logo"
+                fill
+                className="object-contain object-left"
+                priority
+              />
+            </Link>
           </div>
 
-          {/* SEARCH BAR (APPLE / IOS FROSTED GLASS) */}
-          <div className="relative w-full max-w-xl">
+          {/* CENTER: STREAMLINED SLEEK SEARCH BAR (DESKTOP / TABLET) */}
+          <div className="relative flex-1 max-w-lg hidden sm:block">
             <Search
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+              size={15}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
             />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search sparks, journeys, flashcards, and more..."
-              className="w-full bg-white/10 backdrop-blur-xl hover:bg-white/15 focus:bg-white/20 text-white placeholder-slate-300 text-xs md:text-sm rounded-2xl pl-11 pr-4 py-2.5 outline-none border border-white/20 focus:border-sky-400/80 focus:ring-2 focus:ring-sky-400/30 transition-all shadow-inner"
+              placeholder="Search sparks, journeys, vocab..."
+              className="w-full bg-white/5 hover:bg-white/10 focus:bg-white/15 text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-3 py-2 outline-none border border-white/10 focus:border-amber-400/50 transition-all"
             />
           </div>
 
-          {/* RIGHT CONTROLS: STREAK COUNTER, CELESTIAL SKY TOGGLE, LANGUAGE SELECTOR & USER GREETING */}
-          <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2.5 md:gap-3 w-full md:w-auto overflow-x-auto no-scrollbar py-0.5 px-0.5">
-            {/* ANIMATED 3D HEADER STREAK COUNTER */}
+          {/* RIGHT: CONTROLS ROW */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* MOBILE SEARCH TOGGLE (MOBILE ONLY) */}
+            <button
+              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
+              title="Search"
+              className={`sm:hidden w-8 h-8 rounded-xl border flex items-center justify-center transition-all active:scale-95 ${
+                mobileSearchOpen
+                  ? "bg-amber-400/20 text-amber-300 border-amber-400/40"
+                  : "bg-white/5 hover:bg-white/10 text-slate-300 border-white/10"
+              }`}
+              aria-label="Toggle search"
+            >
+              <Search size={14} />
+            </button>
+
+            {/* COMPACT STREAK COUNTER */}
             <HeaderStreakCounter />
 
-            {/* CELESTIAL SUN / MOON VISIBILITY TOGGLE BUTTON */}
+            {/* CELESTIAL SKY TOGGLE (ICON ONLY) */}
             <button
               onClick={() => {
                 const nextMode = timeGreeting.isDay ? "night" : "day";
@@ -104,50 +118,70 @@ export default function DashboardTopHeader() {
                   new CustomEvent("zabbot_celestial_changed", { detail: nextMode })
                 );
               }}
-              title="Toggle Day / Night Sky in Dashboard"
-              className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-200 font-extrabold text-xs border border-white/15 backdrop-blur-md shadow-md active:scale-95 transition-all shrink-0"
+              title={timeGreeting.isDay ? "Switch to Night Sky" : "Switch to Day Sky"}
+              className="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-amber-300 border border-white/10 flex items-center justify-center transition-all active:scale-95 shrink-0"
             >
               {timeGreeting.isDay ? (
-                <>
-                  <Sun size={16} className="text-amber-400 fill-amber-400 animate-spin-slow shrink-0" />
-                  <span className="text-amber-300 text-[11px] sm:text-xs whitespace-nowrap">Day Sky</span>
-                </>
+                <Sun size={14} className="text-amber-400 fill-amber-400" />
               ) : (
-                <>
-                  <Moon size={16} className="text-yellow-300 fill-yellow-300 shrink-0" />
-                  <span className="text-yellow-200 text-[11px] sm:text-xs whitespace-nowrap">Night Sky</span>
-                </>
+                <Moon size={14} className="text-yellow-300 fill-yellow-300" />
               )}
             </button>
 
             {/* LANGUAGE SELECTOR */}
             <button
               onClick={() => setLang(lang === "EN" ? "YO" : "EN")}
-              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-200 font-extrabold text-xs border border-white/15 transition-all backdrop-blur-md active:scale-95 shrink-0"
+              title="Change Language"
+              className="px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs font-semibold flex items-center gap-1 transition-all active:scale-95 shrink-0"
             >
-              <Globe size={14} className="text-sky-400 shrink-0" />
-              <span className="text-[11px] sm:text-xs">{lang}</span>
-              <ChevronDown size={11} className="shrink-0" />
+              <Globe size={13} className="text-sky-400" />
+              <span>{lang}</span>
             </button>
 
-            {/* USER GREETING BADGE */}
-            <div className="text-right bg-white/5 backdrop-blur-md px-2.5 sm:px-4 py-1.5 rounded-2xl border border-white/10 shrink-0">
-              <h2 className="text-xs sm:text-sm md:text-base font-black text-white leading-tight flex items-center justify-end gap-1 whitespace-nowrap">
-                <span>
-                  {timeGreeting.label} {userName}
-                </span>
-                {timeGreeting.isDay ? (
-                  <Sun size={14} className="text-amber-400 fill-amber-400 inline shrink-0" />
-                ) : (
-                  <Moon size={14} className="text-yellow-300 fill-yellow-300 inline shrink-0" />
-                )}
-              </h2>
-              <p className="text-[9px] sm:text-[10px] font-medium text-slate-300 hidden sm:block">
-                Speak Proudly. Belong Deeply.
-              </p>
+            {/* MINIMAL USER GREETING (DESKTOP) */}
+            <div className="hidden md:flex items-center gap-2 pl-2 border-l border-white/10">
+              <span className="text-xs font-bold text-slate-200">
+                {timeGreeting.label}, <span className="text-white font-extrabold">{userName}</span>
+              </span>
             </div>
+
+            {/* MOBILE MENU TOGGLE (HAMBURGER - ALWAYS VISIBLE ON MOBILE) */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-all active:scale-95 shrink-0 shadow-sm"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+            </button>
           </div>
+
         </div>
+
+        {/* ================= MOBILE EXPANDED SEARCH BAR ================= */}
+        {mobileSearchOpen && (
+          <div className="sm:hidden mt-2 pt-2 border-t border-white/10 flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
+            <div className="relative flex-1">
+              <Search
+                size={14}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search sparks, vocab, topics..."
+                className="w-full bg-white/10 text-white placeholder-slate-400 text-xs rounded-xl pl-8 pr-3 py-2 outline-none border border-amber-400/40 focus:border-amber-400 transition-all"
+              />
+            </div>
+            <button
+              onClick={() => setMobileSearchOpen(false)}
+              className="p-2 text-xs text-slate-400 hover:text-white rounded-lg"
+            >
+              Cancel
+            </button>
+          </div>
+        )}
       </div>
 
       {/* MOBILE DROPDOWN MENU */}
@@ -187,7 +221,7 @@ export default function DashboardTopHeader() {
               <span>Home</span>
             </Link>
             <Link
-              href="/app/journey/1"
+              href="/journey/1"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white flex items-center gap-2.5 font-bold transition-all border border-white/10 active:scale-95"
             >
@@ -195,7 +229,7 @@ export default function DashboardTopHeader() {
               <span>Journeys</span>
             </Link>
             <Link
-              href="/learn"
+              href="/journey/1"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white flex items-center gap-2.5 font-bold transition-all border border-white/10 active:scale-95"
             >
@@ -203,7 +237,7 @@ export default function DashboardTopHeader() {
               <span>Steps</span>
             </Link>
             <Link
-              href="#achievements"
+              href="/achievements"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white flex items-center gap-2.5 font-bold transition-all border border-white/10 active:scale-95"
             >
@@ -219,12 +253,12 @@ export default function DashboardTopHeader() {
               <span>Marketplace</span>
             </Link>
             <Link
-              href="#payment"
+              href="/pricing"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white flex items-center gap-2.5 font-bold transition-all border border-white/10 active:scale-95"
             >
               <CreditCard size={16} className="text-purple-400" />
-              <span>Payment</span>
+              <span>Payment & Plans</span>
             </Link>
             <Link
               href="/admin"

@@ -10,7 +10,6 @@ import {
   Volume2,
   Sun,
   Moon,
-  Sparkles,
   Crown,
   Flame,
   Zap,

@@ -6,7 +6,8 @@ import {
   Check,
   Zap,
   Crown,
-  Sparkles,
+  Star,
+  X,
   ArrowLeft,
   ShieldCheck,
   CreditCard,
@@ -204,8 +205,8 @@ export default function PricingPage() {
                 }`}
               >
                 {plan.isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black text-[11px] uppercase tracking-wider px-4 py-1 rounded-full shadow-lg flex items-center gap-1">
-                    <Sparkles size={12} />
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black text-[11px] uppercase tracking-wider px-4 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+                    <Star size={12} className="fill-slate-950 text-slate-950" />
                     {plan.badge}
                   </div>
                 )}
@@ -339,9 +340,10 @@ export default function PricingPage() {
                 </div>
                 <button
                   onClick={() => setIsCheckoutOpen(false)}
-                  className="text-slate-400 hover:text-white text-sm font-bold"
+                  className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+                  aria-label="Close dialog"
                 >
-                  ✕
+                  <X size={18} />
                 </button>
               </div>
 

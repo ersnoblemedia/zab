@@ -18,7 +18,7 @@ import {
   Compass,
   CheckCircle2,
   BellRing,
-  Sparkles,
+  Star,
 } from "lucide-react";
 import { PremiumScrollControls } from "@/components/ui/PremiumScrollControls";
 import { useMilestoneToast } from "@/context/MilestoneToastContext";
@@ -382,7 +382,7 @@ export default function DailySparksSection({
                         {waitlistMap[spark.id] ? (
                           <BellRing size={12} className="text-emerald-400" />
                         ) : (
-                          <Sparkles size={12} className="text-amber-300" />
+                          <Clock size={12} className="text-amber-300" />
                         )}
                         <span>{waitlistMap[spark.id] ? "Waitlist Joined (+15 XP)" : "Notify Me On Release"}</span>
                       </button>
@@ -588,7 +588,7 @@ export default function DailySparksSection({
                                 {waitlistMap[spark.id] ? (
                                   <BellRing size={15} className="text-emerald-400" />
                                 ) : (
-                                  <Sparkles size={15} className="text-amber-300" />
+                                  <Clock size={15} className="text-amber-300" />
                                 )}
                                 <span>
                                   {waitlistMap[spark.id]

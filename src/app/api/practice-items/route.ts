@@ -62,7 +62,7 @@ export async function POST(req: Request) {
             return null;
           }
 
-          // 🔁 MAP lessonId → sparkId
+          //  MAP lessonId → sparkId
           const sparkId = item.lessonId || globalLessonId || null;
 
           const tones = normalizeTones(item.tones);
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
               tones,
               maleAudioUrl: audio.male,
               femaleAudioUrl: audio.female,
-              sparkId, // ✅ FIXED
+              sparkId, //  FIXED
               updatedAt: new Date(),
             },
             create: {
@@ -86,7 +86,7 @@ export async function POST(req: Request) {
               tones,
               maleAudioUrl: audio.male,
               femaleAudioUrl: audio.female,
-              sparkId, // ✅ FIXED
+              sparkId, //  FIXED
             },
           });
 
@@ -130,7 +130,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const lessonId = searchParams.get("lessonId");
 
-    // 🔁 MAP lessonId → sparkId
+    //  MAP lessonId → sparkId
     const whereClause = lessonId
       ? { sparkId: lessonId }
       : {};

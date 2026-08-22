@@ -22,10 +22,10 @@ export async function GET(
       );
     }
 
-    // ⚠️ Replace with real session later
+    // ️ Replace with real session later
     const userId = "demo-user-id";
 
-    // 📦 Fetch journey
+    //  Fetch journey
     const journey = await prisma.journey.findUnique({
       where: { id: journeyId },
       include: {
@@ -53,7 +53,7 @@ export async function GET(
       });
     }
 
-    // 📊 Fetch user progress
+    //  Fetch user progress
     const progress = await prisma.userLessonProgress.findMany({
       where: {
         userId,
@@ -68,7 +68,7 @@ export async function GET(
       },
     });
 
-    // 🎯 Build UI state
+    //  Build UI state
     const sparksWithUI = buildSparkUI(journey.sparks, progress);
 
     return NextResponse.json({

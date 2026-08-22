@@ -20,6 +20,7 @@ export interface FeatureCardData {
   buttonBgClass: string;
   bgClass: string;
   textClass?: string;
+  descriptionClass?: string;
   onClick?: () => void;
 }
 
@@ -35,79 +36,82 @@ export default function InteractiveFeatureCard({
   buttonText,
   buttonBgClass,
   bgClass,
-  textClass = "text-[#0B1739]",
+  textClass = "text-[#0A162B]",
+  descriptionClass,
   onClick,
 }: FeatureCardData) {
   return (
     <motion.div
-      whileHover={{ y: -5, scale: 1.015 }}
+      whileHover={{ y: -6, scale: 1.015 }}
       whileTap={{ scale: 0.985 }}
       transition={{ type: "spring", stiffness: 350, damping: 25 }}
-      className={`${bgClass} rounded-[28px] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.6)] ${textClass} flex flex-col justify-between relative overflow-hidden h-[270px] w-full border border-white/50 group transition-all duration-300`}
+      className={`${bgClass} rounded-[28px] p-6 shadow-[0_12px_32px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.6)] ${textClass} flex flex-col justify-between relative overflow-hidden min-h-[280px] w-full border border-white/50 group transition-all duration-300`}
     >
-      {/* APPLE SPECULAR AMBIENT LIGHTING OVERLAYS */}
-      <div className="absolute top-0 inset-x-0 h-[45%] bg-gradient-to-b from-white/25 via-white/5 to-transparent pointer-events-none rounded-t-[28px]" />
-      <div className="absolute -top-12 -left-12 w-44 h-44 bg-white/20 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
-      <div className="absolute -bottom-12 -right-12 w-40 h-40 bg-black/5 rounded-full blur-2xl pointer-events-none" />
+      {/* AMBIENT LIGHTING OVERLAYS */}
+      <div className="absolute top-0 inset-x-0 h-[40%] bg-gradient-to-b from-white/30 via-white/10 to-transparent pointer-events-none rounded-t-[28px]" />
+      <div className="absolute -top-10 -left-10 w-40 h-40 bg-white/20 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+      <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-black/5 rounded-full blur-2xl pointer-events-none" />
 
       {/* TOP CONTENT AREA */}
       <div className="flex-1 flex flex-col relative z-10">
-        {/* HEADER BADGE ROW (STANDARDIZED HEIGHT) */}
-        <div className="h-9 flex items-center gap-2 mb-3">
+        {/* HEADER BADGE ROW */}
+        <div className="h-10 flex items-center gap-2 mb-3">
           {icon && (
-            <div className="w-9 h-9 rounded-[14px] bg-white/85 backdrop-blur-xl border border-white/70 flex items-center justify-center text-[#0B1739] shadow-[0_2px_8px_rgba(0,0,0,0.06)] shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <div className="w-10 h-10 rounded-2xl bg-white/95 backdrop-blur-md border border-white/80 flex items-center justify-center text-[#0A162B] shadow-[0_2px_8px_rgba(0,0,0,0.06)] shrink-0 transition-transform duration-300 group-hover:scale-105">
               {icon}
             </div>
           )}
           {badge && (
-            <div className="inline-flex items-center gap-1.5 bg-white/85 backdrop-blur-xl border border-white/70 px-3 py-1.5 rounded-full text-[11px] font-extrabold shadow-[0_2px_8px_rgba(0,0,0,0.04)] text-[#0A2540] whitespace-nowrap shrink-0">
-              <Zap size={11} className="text-amber-500 fill-amber-400 shrink-0" />
+            <div className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-white/80 px-3.5 py-1.5 rounded-full text-xs font-black shadow-[0_2px_8px_rgba(0,0,0,0.04)] text-[#0A162B] whitespace-nowrap shrink-0">
+              <Zap size={13} className="text-amber-500 fill-amber-400 shrink-0" />
               <span>{badge}</span>
             </div>
           )}
         </div>
 
-        {/* TITLE (UNIFORM HEIGHT TO ALIGN SUBTITLES ACROSS 1 & 2-LINE TITLES) */}
-        <div className="min-h-[3.25rem] flex items-center mb-1">
-          <h3 className={`text-[1.35rem] font-extrabold tracking-[-0.02em] leading-tight line-clamp-2 ${textClass}`}>
+        {/* TITLE */}
+        <div className="min-h-[3rem] flex items-center mb-1.5">
+          <h3 className={`text-[1.4rem] font-black tracking-tight leading-tight line-clamp-2 ${textClass}`}>
             {title}
           </h3>
         </div>
 
-        {/* DESCRIPTION (UNIFORM PADDING & LINE CLAMP) */}
+        {/* DESCRIPTION */}
         {description && (
-          <p className={`text-xs font-semibold opacity-85 max-w-[175px] line-clamp-2 leading-relaxed ${textClass}`}>
+          <p className={`text-xs font-semibold leading-relaxed max-w-[170px] sm:max-w-[200px] line-clamp-2 ${descriptionClass || (textClass.includes("text-white") ? "text-white/85" : "text-[#0A162B]/80")}`}>
             {description}
           </p>
         )}
       </div>
 
-      {/* 3D FLOATING MASCOT IMAGE */}
+      {/* CIRCULAR WHITE MASCOT AVATAR (MATCHING SCREENSHOT) */}
       <motion.div
-        animate={{ y: [0, -5, 0], rotate: [0, 1.5, -1.5, 0] }}
-        transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-        className="absolute right-1 bottom-1 w-32 h-32 pointer-events-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)] z-10"
+        animate={{ y: [0, -4, 0] }}
+        transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+        className="absolute right-2.5 bottom-2.5 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/95 border-2 border-white shadow-[0_10px_24px_rgba(0,0,0,0.12)] flex items-center justify-center p-2.5 z-10 group-hover:scale-105 transition-transform duration-300"
       >
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          fill
-          className="object-contain transform group-hover:scale-108 transition-transform duration-500"
-          referrerPolicy="no-referrer"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = fallbackImageSrc;
-          }}
-        />
+        <div className="relative w-full h-full">
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            fill
+            className="object-contain"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = fallbackImageSrc;
+            }}
+          />
+        </div>
       </motion.div>
 
-      {/* BOTTOM BUTTON (PINNED TO BOTTOM ROW) */}
-      <div className="mt-auto pt-3 z-20">
+      {/* BOTTOM ACTION BUTTON */}
+      <div className="mt-auto pt-4 z-20">
         {href ? (
           <Link href={href} className="inline-block">
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className={`${buttonBgClass} font-extrabold py-2.5 px-6 rounded-full text-xs shadow-[0_4px_16px_rgba(0,0,0,0.15)] border border-white/30 backdrop-blur-md transition-all tracking-tight`}
+              className={`${buttonBgClass} font-black py-2.5 px-6 rounded-full text-xs shadow-[0_4px_16px_rgba(0,0,0,0.18)] border border-white/20 backdrop-blur-md transition-all tracking-tight`}
             >
               {buttonText}
             </motion.button>
@@ -117,7 +121,7 @@ export default function InteractiveFeatureCard({
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             onClick={onClick}
-            className={`${buttonBgClass} font-extrabold py-2.5 px-6 rounded-full text-xs shadow-[0_4px_16px_rgba(0,0,0,0.15)] border border-white/30 backdrop-blur-md transition-all tracking-tight`}
+            className={`${buttonBgClass} font-black py-2.5 px-6 rounded-full text-xs shadow-[0_4px_16px_rgba(0,0,0,0.18)] border border-white/20 backdrop-blur-md transition-all tracking-tight`}
           >
             {buttonText}
           </motion.button>
@@ -126,5 +130,6 @@ export default function InteractiveFeatureCard({
     </motion.div>
   );
 }
+
 
 

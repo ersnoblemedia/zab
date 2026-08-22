@@ -8,7 +8,7 @@ import { sendEmail } from "@/lib/email";
 import { welcomeEmailTemplate } from "@/lib/emails/welcome-email";
 
 /**
- * 🔐 Normalize email (critical consistency layer)
+ *  Normalize email (critical consistency layer)
  */
 const normalizeEmail = (email: string) =>
   email.toLowerCase().trim();
@@ -88,7 +88,7 @@ export const authOptions: NextAuthOptions = {
 
   callbacks: {
     /**
-     * 🔐 JWT Core Identity
+     *  JWT Core Identity
      */
     async jwt({ token, user, account }) {
       if (user) {
@@ -100,7 +100,7 @@ export const authOptions: NextAuthOptions = {
           (user as any).image ||
           null;
 
-        // ✅ ADD EMAIL VERIFIED TO TOKEN
+        //  ADD EMAIL VERIFIED TO TOKEN
         token.emailVerified =
           (user as any).emailVerified ?? null;
       }
@@ -116,7 +116,7 @@ export const authOptions: NextAuthOptions = {
     },
 
     /**
-     * 👤 Session Layer
+     *  Session Layer
      */
     async session({ session, token }) {
       if (session.user) {
@@ -125,7 +125,7 @@ export const authOptions: NextAuthOptions = {
         (session.user as any).role = token.role;
         (session.user as any).avatar = token.avatar;
 
-        // ✅ ADD EMAIL VERIFIED TO SESSION
+        //  ADD EMAIL VERIFIED TO SESSION
         (session.user as any).emailVerified =
           token.emailVerified ?? null;
       }
@@ -134,7 +134,7 @@ export const authOptions: NextAuthOptions = {
     },
 
     /**
-     * 🔐 Safe redirect
+     *  Safe redirect
      */
     async redirect({ url, baseUrl }) {
       if (url.startsWith("/")) return `${baseUrl}${url}`;
@@ -164,14 +164,14 @@ export const authOptions: NextAuthOptions = {
         });
 
         /**
-         * 🚀 Non-blocking welcome email
+         *  Non-blocking welcome email
          */
         if (isFirstLogin) {
           setTimeout(async () => {
             try {
               await sendEmail({
                 to: dbUser.email,
-                subject: "Welcome to Zabbot 🚀",
+                subject: "Welcome to Zabbot ",
                 html: welcomeEmailTemplate(dbUser.name ?? "Learner"),
               });
             } catch (err) {

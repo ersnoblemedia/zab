@@ -3,7 +3,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-// ⚠️ Replace this with real auth later
+// ️ Replace this with real auth later
 const MOCK_USER_ID = "test-user-id";
 
 export async function GET() {

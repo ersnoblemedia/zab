@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, Clock, Zap, Gem, Sparkles, BellRing } from "lucide-react";
+import { Play, Clock, Zap, Gem, Star, BellRing } from "lucide-react";
 import { motion } from "framer-motion";
 import { SparkItem } from "./DailySparksSection";
 import { useMilestoneToast } from "@/context/MilestoneToastContext";
@@ -71,7 +71,7 @@ export default function DailySparkCard({ spark }: DailySparkCardProps) {
             className="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2 p-4 group/lock cursor-pointer transition-all hover:bg-black/75"
           >
             <span className="bg-[#FACC15] text-[#1A366F] font-black text-xs px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg border border-white/30 group-hover/lock:scale-105 transition-transform flex items-center gap-1.5">
-              {waitlistJoined ? <BellRing size={13} className="text-emerald-700 animate-bounce" /> : <Sparkles size={13} />}
+              {waitlistJoined ? <BellRing size={13} className="text-emerald-700 animate-bounce" /> : <Clock size={13} />}
               {waitlistJoined ? "Waitlist Joined!" : "Coming Soon"}
             </span>
             <span className="text-[11px] font-semibold text-slate-200 text-center opacity-90 group-hover/lock:text-white">

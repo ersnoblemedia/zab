@@ -17,7 +17,6 @@ import {
   Search,
   Star,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -197,7 +196,7 @@ export default function FullAchievementsPage() {
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-amber-400 font-bold text-xs">
-                <Sparkles size={16} />
+                <Star size={16} className="fill-amber-400 text-amber-400" />
                 <span>Level 4 Language Scholar</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-black tracking-tight">

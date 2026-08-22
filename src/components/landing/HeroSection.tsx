@@ -138,7 +138,7 @@ export default function HeroSection() {
   const [isSparkOpen, setIsSparkOpen] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
-  // 🌍 I18N HOOK
+  //  I18N HOOK
   const { t } = useLanguage();
 
   return (

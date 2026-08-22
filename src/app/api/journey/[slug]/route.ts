@@ -12,7 +12,7 @@ export async function GET(
   { params }: { params: { slug: string } }
 ) {
   try {
-    // 🔐 AUTH
+    //  AUTH
     const session = await getServerSession(authOptions);
 
     const userId = (session?.user as any)?.id || (session?.user as any)?.email || "guest-user";
@@ -71,7 +71,7 @@ export async function GET(
       (s) => !completedIds.has(s.id)
     );
 
-    // ✅ FIX: engine expects undefined, NOT null
+    //  FIX: engine expects undefined, NOT null
     const currentSparkId = firstIncomplete?.id ?? undefined;
 
     // 4. DTO NORMALIZATION (STRICT CONTRACT)

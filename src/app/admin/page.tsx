@@ -8,7 +8,7 @@ import {
   BookOpen,
   Users,
   BarChart3,
-  Sparkles,
+  Bot,
   Plus,
   Search,
   CheckCircle2,
@@ -23,6 +23,8 @@ import {
   Trash2,
   Eye,
   Settings2,
+  Flame,
+  X,
   FileCheck,
   Bell,
   Award,
@@ -378,7 +380,7 @@ export default function AdminPortalPage() {
           <div className="p-5 rounded-3xl bg-slate-900/90 border border-white/10 shadow-lg relative overflow-hidden">
             <div className="flex items-center justify-between text-slate-400 mb-3">
               <span className="text-xs font-bold uppercase tracking-wider">Ọ̀rẹ́ AI Queries</span>
-              <Sparkles size={18} className="text-purple-400" />
+              <Bot size={18} className="text-purple-400" />
             </div>
             <div className="text-3xl font-black text-white">42,910</div>
             <div className="text-xs text-purple-300 font-medium mt-2">Live AI Yoruba Conversations</div>
@@ -618,7 +620,10 @@ export default function AdminPortalPage() {
                         <div className="text-[11px] text-amber-400 font-semibold">{stu.xp.toLocaleString()} XP</div>
                       </td>
                       <td className="py-4 px-4 font-bold text-amber-300">
-                        🔥 {stu.streak} Days
+                        <div className="flex items-center gap-1.5">
+                          <Flame size={14} className="text-orange-400 fill-orange-400" />
+                          <span>{stu.streak} Days</span>
+                        </div>
                       </td>
                       <td className="py-4 px-4">
                         <div className={`font-black ${stu.toneAccuracy < 75 ? "text-rose-400" : "text-emerald-400"}`}>
@@ -773,9 +778,10 @@ export default function AdminPortalPage() {
                 </h3>
                 <button
                   onClick={() => setIsAddModalOpen(false)}
-                  className="text-slate-400 hover:text-white text-sm font-bold"
+                  className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+                  aria-label="Close dialog"
                 >
-                  ✕
+                  <X size={18} />
                 </button>
               </div>
 

@@ -45,52 +45,52 @@ Provide structured feedback on pronunciation:
     let phonetic = "Eh koo ah-ah-raw";
 
     if (textLower.includes("bawo") || textLower.includes("báwo")) {
-      feedback = "🦜 **Pàrà's Pronunciation Analysis:**\n\n" +
+      feedback = "**Pàrà's Pronunciation Analysis:**\n\n" +
         "• **Word:** Báwo ni? (How are you?)\n" +
         "• **Phonetic:** BAH-woh nee\n" +
         "• **Tone Pattern:** High (´) - Mid - Low (`)\n" +
-        "• **Pitch Contour:** 🎵 Do - Re - Mi\n\n" +
-        "💡 **Pàrà's Tip:** Elevate your pitch sharply on 'Bá'. Ensure 'wo' drops smoothly to Mid pitch!";
+        "• **Pitch Contour:** Do - Re - Mi\n\n" +
+        "**Pàrà's Tip:** Elevate your pitch sharply on 'Bá'. Ensure 'wo' drops smoothly to Mid pitch!";
       score = 96;
       toneBreakdown = "High (Do) → Mid (Re) → Low (Mi)";
       phonetic = "BAH-woh nee";
     } else if (textLower.includes("arow") || textLower.includes("aaro") || textLower.includes("áárọ̀")) {
-      feedback = "🦜 **Pàrà's Pronunciation Analysis:**\n\n" +
+      feedback = "**Pàrà's Pronunciation Analysis:**\n\n" +
         "• **Word:** Ẹ kú áárọ̀ (Good morning)\n" +
         "• **Phonetic:** Eh koo AAH-AH-raw\n" +
         "• **Tone Pattern:** Mid - High - High - Low\n" +
-        "• **Pitch Contour:** 🎵 Re - Do - Do - Mi\n\n" +
-        "💡 **Pàrà's Tip:** Hold the double 'áá' with sustained high pitch before dropping to low grave 'ọ̀'!";
+        "• **Pitch Contour:** Re - Do - Do - Mi\n\n" +
+        "**Pàrà's Tip:** Hold the double 'áá' with sustained high pitch before dropping to low grave 'ọ̀'!";
       score = 98;
       toneBreakdown = "Mid → High → High → Low";
       phonetic = "Eh koo AAH-AH-raw";
     } else if (textLower.includes("seun") || textLower.includes("e seun") || textLower.includes("ṣeún")) {
-      feedback = "🦜 **Pàrà's Pronunciation Analysis:**\n\n" +
+      feedback = "**Pàrà's Pronunciation Analysis:**\n\n" +
         "• **Word:** Ẹ ṣeún (Thank you)\n" +
         "• **Phonetic:** Eh shay-OON\n" +
         "• **Tone Pattern:** Mid - Mid - High\n" +
-        "• **Pitch Contour:** 🎵 Re - Re - Do\n\n" +
-        "💡 **Pàrà's Tip:** Pronounce 'ṣ' with a soft 'sh' sound, and rise to a high acute pitch on 'ún'!";
+        "• **Pitch Contour:** Re - Re - Do\n\n" +
+        "**Pàrà's Tip:** Pronounce 'ṣ' with a soft 'sh' sound, and rise to a high acute pitch on 'ún'!";
       score = 94;
       toneBreakdown = "Mid → Mid → High";
       phonetic = "Eh shay-OON";
     } else if (textLower.includes("owo") || textLower.includes("owe") || textLower.includes("proverb")) {
-      feedback = "🦜 **Pàrà's Pronunciation Analysis:**\n\n" +
+      feedback = "**Pàrà's Pronunciation Analysis:**\n\n" +
         "• **Phrase:** Òwe lẹṣin ọ̀rọ̀ (Proverbs are the horses of speech)\n" +
         "• **Phonetic:** Oh-WAY leh-sheen aw-RAW\n" +
         "• **Tone Pattern:** Low-High - Low-High - Low-High\n" +
-        "• **Pitch Contour:** 🎵 Mi-Do - Mi-Do - Mi-Do\n\n" +
-        "💡 **Pàrà's Tip:** Rhythm is key! Notice the alternating low-high pitch bounces across each word!";
+        "• **Pitch Contour:** Mi-Do - Mi-Do - Mi-Do\n\n" +
+        "**Pàrà's Tip:** Rhythm is key! Notice the alternating low-high pitch bounces across each word!";
       score = 92;
       toneBreakdown = "Low-High → Low-High → Low-High";
       phonetic = "Oh-WAY leh-sheen aw-RAW";
     } else {
-      feedback = `🦜 **Pàrà's Pronunciation Analysis for "${phrase || "Yorùbá Phrase"}":**\n\n` +
+      feedback = `**Pàrà's Pronunciation Analysis for "${phrase || "Yorùbá Phrase"}":**\n\n` +
         `• **Target Phrase:** ${phrase || "Ẹ kú iṣẹ́"}\n` +
         "• **Phonetic Guide:** Eh koo EE-sheh\n" +
         "• **Tone Pattern:** Mid - High - High - Low\n" +
-        "• **Pitch Contour:** 🎵 Re - Do - Do - Mi\n\n" +
-        "💡 **Pàrà's Tip:** Excellent effort! Make sure to accentuate open vowels (ẹ and ọ) cleanly and maintain steady vocal resonance.";
+        "• **Pitch Contour:** Re - Do - Do - Mi\n\n" +
+        "**Pàrà's Tip:** Excellent effort! Make sure to accentuate open vowels (ẹ and ọ) cleanly and maintain steady vocal resonance.";
       score = 95;
       toneBreakdown = "Mid → High → Low";
       phonetic = "Eh koo EE-sheh";
@@ -107,7 +107,7 @@ Provide structured feedback on pronunciation:
     console.warn("Para AI route note (using fallback):", error instanceof Error ? error.message : String(error));
     return NextResponse.json({
       success: true,
-      feedback: "🦜 Pàrà says: Ẹ kú iṣẹ́! Great pronunciation practice. Keep your vocal tones high and clear!",
+      feedback: "Pàrà says: Ẹ kú iṣẹ́! Great pronunciation practice. Keep your vocal tones high and clear!",
       score: 95,
       toneBreakdown: "High - Mid - Low",
       phonetic: "Eh koo",

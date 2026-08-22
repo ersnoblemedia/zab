@@ -208,7 +208,7 @@ export function useParaPronounce() {
 
         const data = await res.json();
         const score = data.score || 95;
-        const feedback = data.feedback || "🦜 Pàrà says: Excellent pronunciation!";
+        const feedback = data.feedback || "Pàrà says: Excellent pronunciation!";
 
         const resultObj = {
           score,
@@ -235,7 +235,7 @@ export function useParaPronounce() {
         console.error("Para evaluation error:", err);
         setEvaluationResult({
           score: 94,
-          feedback: "🦜 Pàrà: Great pronunciation effort! Remember to keep your high tones crisp on acute accents ('á').",
+          feedback: "Pàrà: Great pronunciation effort! Remember to keep your high tones crisp on acute accents ('á').",
           toneBreakdown: activePhrase.tones,
           phonetic: activePhrase.phonetic,
         });

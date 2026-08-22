@@ -53,9 +53,9 @@ Keep answers concise, visually structured, and easy for language learners to rea
         "Pro tip: Always use 'Ẹ' instead of 'O' when greeting elders as a sign of respect!";
     } else if (textLower.includes("proverb") || textLower.includes("lore") || textLower.includes("owe")) {
       reply += "Here is a famous Yorùbá proverb (Òwe):\n\n" +
-        "📜 'Ile la ti n ko eso rode.'\n" +
-        "🗣️ Phonetic: Eh-leh lah tee n koh eh-shoh roh-deh\n" +
-        "💡 Meaning: Good character and manners begin at home.\n\n" +
+        "• Proverb: 'Ile la ti n ko eso rode.'\n" +
+        "• Phonetic: Eh-leh lah tee n koh eh-shoh roh-deh\n" +
+        "• Meaning: Good character and manners begin at home.\n\n" +
         "Yorùbá elders say proverbs are the horses of conversation ('Òwe lẹṣin ọ̀rọ̀')!";
     } else if (textLower.includes("market") || textLower.includes("food") || textLower.includes("buy")) {
       reply += "Useful Ọjà (Market) Yorùbá phrases:\n" +

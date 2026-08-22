@@ -11,7 +11,7 @@ import {
   Play,
   CheckCircle2,
   Trophy,
-  Sparkles,
+  Star,
   Volume2,
   ArrowRight,
   Shuffle,
@@ -406,7 +406,7 @@ export default function DailyLearningChallengeCard({
               </span>
             </div>
             <h2 className="text-lg md:text-xl font-black text-white tracking-tight leading-tight mt-1">
-              {isCompleted ? "Challenge Conquered Today! 🎉" : "Today's Featured Yorùbá Spark"}
+              {isCompleted ? "Challenge Conquered Today!" : "Today's Featured Yorùbá Spark"}
             </h2>
           </div>
         </div>
@@ -512,7 +512,7 @@ export default function DailyLearningChallengeCard({
           {/* XP BREAKDOWN PILL BAR */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <div className="px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
-              <Sparkles size={12} className="text-amber-300" />
+              <Star size={12} className="text-amber-300 fill-amber-300" />
               <span>Base: +{baseXP} XP</span>
             </div>
             <div className="px-3 py-1 rounded-xl bg-amber-400/15 border border-amber-400/30 text-[11px] font-black text-amber-300 flex items-center gap-1.5 shadow-xs">

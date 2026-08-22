@@ -44,7 +44,7 @@ export default function GlobalHeader() {
   const isSignedIn = status === "authenticated";
   const displayName = session?.user?.name || "User";
 
-  // ✅ GLOBAL LANGUAGE
+  //  GLOBAL LANGUAGE
   const { language, setLanguage, t } = useLanguage();
 
   /* STREAK */
@@ -124,7 +124,7 @@ export default function GlobalHeader() {
           {/* ACTIONS */}
           <div className="relative flex items-center gap-2.5 z-10" ref={menuRef}>
             
-            {/* 🌍 LANGUAGE TOGGLE */}
+            {/*  LANGUAGE TOGGLE */}
             <button
               onClick={() =>
                 setLanguage(language === "en" ? "yo" : "en")

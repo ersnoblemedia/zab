@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Sparkles,
   Compass,
   Zap,
   BarChart3,
@@ -26,7 +25,7 @@ import {
 } from "lucide-react";
 import ContinueLearningCard from "./ui/ContinueLearningCard";
 import QuickActionRail from "./ui/QuickActionRail";
-import DailyLearningChallengeCard, { SparkItem } from "./DailyLearningChallengeCard";
+import type { SparkItem } from "./DailyLearningChallengeCard";
 import DailySparksSection from "./DailySparksSection";
 import LearningJourneysSection, { JourneyItem } from "./LearningJourneysSection";
 import InteractiveFeaturesGrid from "./InteractiveFeaturesGrid";
@@ -72,7 +71,7 @@ export default function IosDashboardHub({
     shortLabel: string;
     icon: React.ElementType;
   }[] = [
-    { id: "today", label: "Today's Flow", shortLabel: "Today", icon: Sparkles },
+    { id: "today", label: "Today's Flow", shortLabel: "Today", icon: Flame },
     { id: "journeys", label: "Journeys & Tracks", shortLabel: "Journeys", icon: Compass },
     { id: "sparks_ai", label: "Sparks & AI Studio", shortLabel: "AI Studio", icon: Zap },
     { id: "analytics", label: "Stats & Arena", shortLabel: "Stats", icon: BarChart3 },
@@ -146,10 +145,7 @@ export default function IosDashboardHub({
             transition={{ duration: 0.15 }}
             className="space-y-6"
           >
-            {/* 1. TODAY'S DAILY CHALLENGE WITH FIRE ORANGE CONTRAST EFFECT */}
-            <DailyLearningChallengeCard sparks={sparks} />
-
-            {/* 2. iOS REVEAL-ON-TRIGGER WIDGET DECK (ELEGANT 2-COLUMN OR 3-COLUMN CARDS) */}
+            {/* 1. iOS REVEAL-ON-TRIGGER WIDGET DECK (COLORFUL YOUTH-FRIENDLY THEMED CARDS) */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-1">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
@@ -163,168 +159,173 @@ export default function IosDashboardHub({
                   <WordOfTheDayCard word={word} />
                 </div>
 
-                {/* WIDGET 2: ACTIVITY & STREAK RING (TAP TO REVEAL FULL GRAPH) */}
+                {/* WIDGET 2: ACTIVITY & STREAK RING (EMERALD MINT THEME) */}
                 <div
                   onClick={() => setIsActivitySheetOpen(true)}
-                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white backdrop-blur-xl transition-all duration-200 hover:border-white/20 flex flex-col justify-between"
+                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#042F2E]/95 via-[#064E3B]/95 to-[#065F46]/95 border border-emerald-400/30 p-5 shadow-[0_16px_36px_rgba(4,47,46,0.3)] text-white backdrop-blur-xl transition-all duration-200 hover:border-emerald-300/50 hover:scale-[1.01] flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-xl bg-white/10 text-sky-300 border border-white/10 flex items-center justify-center font-bold">
+                      <div className="w-7 h-7 rounded-xl bg-white/15 text-emerald-200 border border-white/20 flex items-center justify-center font-bold">
                         <Activity size={13} />
                       </div>
-                      <span className="text-xs font-bold text-white">Daily Activity</span>
+                      <span className="text-xs font-bold text-emerald-100">Daily Activity</span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
+                    <span className="text-[10px] font-bold text-emerald-200 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-400/30">
                       55m Logged
                     </span>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-400 font-medium">Weekly Goal</span>
-                      <span className="font-bold text-emerald-400">85% Achieved</span>
+                      <span className="text-emerald-200/80 font-medium">Weekly Goal</span>
+                      <span className="font-bold text-emerald-300">85% Achieved</span>
                     </div>
-                    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                      <div className="h-full bg-emerald-400 rounded-full w-[85%]" />
+                    <div className="w-full h-1.5 bg-black/25 rounded-full overflow-hidden">
+                      <div className="h-full bg-emerald-300 rounded-full w-[85%]" />
                     </div>
                   </div>
 
-                  <div className="pt-4 flex items-center justify-between text-xs text-slate-400 group-hover:text-amber-300 transition-colors">
-                    <span className="font-semibold text-[11px]">View Weekly Breakdown</span>
+                  <div className="pt-4 flex items-center justify-between text-xs text-emerald-200 group-hover:text-white transition-colors">
+                    <span className="font-bold text-[11px]">View Weekly Breakdown</span>
                     <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
 
-                {/* WIDGET 3: VOCABULARY FLASHCARD ARENA (TAP TO LAUNCH ARENA) */}
+                {/* WIDGET 3: VOCABULARY FLASHCARD ARENA (ELECTRIC SKY CYAN THEME) */}
                 <div
                   onClick={() => setIsFlashcardsSheetOpen(true)}
-                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white backdrop-blur-xl transition-all duration-200 hover:border-white/20 flex flex-col justify-between"
+                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#082F49]/95 via-[#0C4A6E]/95 to-[#075985]/95 border border-sky-400/30 p-5 shadow-[0_16px_36px_rgba(8,47,73,0.3)] text-white backdrop-blur-xl transition-all duration-200 hover:border-sky-300/50 hover:scale-[1.01] flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-xl bg-white/10 text-amber-300 border border-white/10 flex items-center justify-center font-bold">
+                      <div className="w-7 h-7 rounded-xl bg-white/15 text-sky-200 border border-white/20 flex items-center justify-center font-bold">
                         <Layers size={13} />
                       </div>
-                      <span className="text-xs font-bold text-white">Tone Cards Arena</span>
+                      <span className="text-xs font-bold text-sky-100">Tone Cards Arena</span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
+                    <span className="text-[10px] font-bold text-sky-200 bg-sky-950/60 px-2 py-0.5 rounded-full border border-sky-400/30">
                       12 Decks
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-white truncate">
+                    <p className="text-sm font-black text-white truncate">
                       "Ẹ ṣeun" • "Ẹ n lẹ́ o"
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-sky-200/80">
                       Tone marks review (Dò-Re-Mí) & Blitz mode
                     </p>
                   </div>
 
-                  <div className="pt-4 flex items-center justify-between text-xs text-slate-400 group-hover:text-amber-300 transition-colors">
-                    <span className="font-semibold text-[11px]">Play Flashcard Arena</span>
+                  <div className="pt-4 flex items-center justify-between text-xs text-sky-200 group-hover:text-white transition-colors">
+                    <span className="font-bold text-[11px]">Play Flashcard Arena</span>
                     <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
 
-                {/* WIDGET 4: CHAMPIONS LEADERBOARD (TAP TO VIEW FULL RANKINGS) */}
+                {/* WIDGET 4: CHAMPIONS LEADERBOARD (WARM SUNSHINE GOLD THEME) */}
                 <div
                   onClick={() => setIsLeaderboardSheetOpen(true)}
-                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white backdrop-blur-xl transition-all duration-200 hover:border-white/20 flex flex-col justify-between"
+                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#451A03]/95 via-[#78350F]/95 to-[#92400E]/95 border border-amber-400/30 p-5 shadow-[0_16px_36px_rgba(69,26,3,0.3)] text-white backdrop-blur-xl transition-all duration-200 hover:border-amber-300/50 hover:scale-[1.01] flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-xl bg-white/10 text-amber-300 border border-white/10 flex items-center justify-center font-bold">
+                      <div className="w-7 h-7 rounded-xl bg-white/15 text-amber-200 border border-white/20 flex items-center justify-center font-bold">
                         <Trophy size={13} />
                       </div>
-                      <span className="text-xs font-bold text-white">Leaderboard</span>
+                      <span className="text-xs font-bold text-amber-100">Leaderboard</span>
                     </div>
-                    <span className="text-[10px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/20">
+                    <span className="text-[10px] font-black text-amber-950 bg-amber-300 px-2 py-0.5 rounded-full shadow-xs">
                       Rank #1 (Ọba)
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-white truncate">
-                      Bola Agbonile <span className="text-xs font-normal text-slate-400">(You)</span>
+                    <p className="text-sm font-black text-white truncate">
+                      Bola Agbonile <span className="text-xs font-normal text-amber-200/80">(You)</span>
                     </p>
-                    <p className="text-[11px] text-amber-300 font-medium flex items-center gap-1">
-                      <Zap size={11} className="fill-current" />
+                    <p className="text-[11px] text-amber-200 font-semibold flex items-center gap-1">
+                      <Zap size={11} className="fill-amber-300 text-amber-300" />
                       <span>850 XP Logged Today</span>
                     </p>
                   </div>
 
-                  <div className="pt-4 flex items-center justify-between text-xs text-slate-400 group-hover:text-amber-300 transition-colors">
-                    <span className="font-semibold text-[11px]">View Full Leaderboard</span>
+                  <div className="pt-4 flex items-center justify-between text-xs text-amber-200 group-hover:text-white transition-colors">
+                    <span className="font-bold text-[11px]">View Full Leaderboard</span>
                     <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
 
-                {/* WIDGET 5: ACHIEVEMENTS & BADGES (TAP TO VIEW BADGES DRAWER) */}
+                {/* WIDGET 5: ACHIEVEMENTS & BADGES (ROYAL PURPLE VIOLET THEME) */}
                 <div
                   onClick={() => setIsBadgesSheetOpen(true)}
-                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white backdrop-blur-xl transition-all duration-200 hover:border-white/20 flex flex-col justify-between"
+                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#2E1065]/95 via-[#4C1D95]/95 to-[#581C87]/95 border border-purple-400/30 p-5 shadow-[0_16px_36px_rgba(46,16,101,0.3)] text-white backdrop-blur-xl transition-all duration-200 hover:border-purple-300/50 hover:scale-[1.01] flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-xl bg-white/10 text-purple-300 border border-white/10 flex items-center justify-center font-bold">
+                      <div className="w-7 h-7 rounded-xl bg-white/15 text-purple-200 border border-white/20 flex items-center justify-center font-bold">
                         <Award size={13} />
                       </div>
-                      <span className="text-xs font-bold text-white">Badges & Relics</span>
+                      <span className="text-xs font-bold text-purple-100">Badges & Relics</span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
+                    <span className="text-[10px] font-bold text-purple-200 bg-purple-950/60 px-2 py-0.5 rounded-full border border-purple-400/30">
                       4 Unlocked
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-white truncate">
+                    <p className="text-sm font-black text-white truncate">
                       Tone Mark Virtuoso
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-purple-200/80">
                       Epic tier badge (+250 XP earned)
                     </p>
                   </div>
 
-                  <div className="pt-4 flex items-center justify-between text-xs text-slate-400 group-hover:text-amber-300 transition-colors">
-                    <span className="font-semibold text-[11px]">Inspect Hall of Badges</span>
+                  <div className="pt-4 flex items-center justify-between text-xs text-purple-200 group-hover:text-white transition-colors">
+                    <span className="font-bold text-[11px]">Inspect Hall of Badges</span>
                     <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
 
-                {/* WIDGET 6: QUESTS & FLYOUT (EXPANDABLE GAMIFICATION HUB) */}
+                {/* WIDGET 6: QUESTS & FLYOUT (FLAME CORAL ORANGE THEME) */}
                 <div
                   onClick={() => setIsGamificationSheetOpen(true)}
-                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1528]/95 via-[#0F1E3D]/95 to-[#162D5A]/95 border border-white/10 p-5 shadow-[0_16px_36px_rgba(0,0,0,0.25)] text-white backdrop-blur-xl transition-all duration-200 hover:border-white/20 flex flex-col justify-between"
+                  className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-gradient-to-br from-[#431407]/95 via-[#7C2D12]/95 to-[#9A3412]/95 border border-orange-400/30 p-5 shadow-[0_16px_36px_rgba(67,20,7,0.3)] text-white backdrop-blur-xl transition-all duration-200 hover:border-orange-300/50 hover:scale-[1.01] flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-xl bg-white/10 text-orange-300 border border-white/10 flex items-center justify-center font-bold">
+                      <div className="w-7 h-7 rounded-xl bg-white/15 text-orange-200 border border-white/20 flex items-center justify-center font-bold">
                         <Flame size={13} className="text-orange-400 fill-orange-400" />
                       </div>
-                      <span className="text-xs font-bold text-white">Quests & Level</span>
+                      <span className="text-xs font-bold text-orange-100">Quests & Level</span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
+                    <span className="text-[10px] font-bold text-orange-200 bg-orange-950/60 px-2 py-0.5 rounded-full border border-orange-400/30">
                       Level 3 Scholar
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-white truncate">
+                    <p className="text-sm font-black text-white truncate">
                       2 Daily Quests Ready
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-orange-200/80">
                       Claim streak shields & bonus relics
                     </p>
                   </div>
 
-                  <div className="pt-4 flex items-center justify-between text-xs text-slate-400 group-hover:text-amber-300 transition-colors">
-                    <span className="font-semibold text-[11px]">Open Quests & Perks</span>
+                  <div className="pt-4 flex items-center justify-between text-xs text-orange-200 group-hover:text-white transition-colors">
+                    <span className="font-bold text-[11px]">Open Quests & Perks</span>
                     <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* 2. COLORFUL INTERACTIVE AI & TOOLKIT FEATURE CARDS (FROM SCREENSHOT) */}
+            <div className="space-y-3 pt-2">
+              <InteractiveFeaturesGrid />
             </div>
 
             {/* 3. PROACTIVE LEARNING TRACKS TEASER WITH QUICK TRIGGER */}
@@ -419,7 +420,6 @@ export default function IosDashboardHub({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* PRIMARY CONTENT COLUMN (8 cols) */}
               <section className="lg:col-span-8 space-y-8">
-                <DailyLearningChallengeCard sparks={sparks} />
                 <GamificationDashboardWidget />
                 <DailySparksSection sparks={sparks} />
                 <LearningJourneysSection journeys={journeys} />

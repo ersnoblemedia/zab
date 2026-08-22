@@ -6,7 +6,7 @@ import { XCircle, CheckCircle2, AlertCircle, Crown, ShieldCheck } from "lucide-r
 import { useLanguage } from "@/i18n/language-context";
 
 export default function ComparisonSection() {
-  // ✅ I18N
+  //  I18N
   const { t } = useLanguage();
 
   return (

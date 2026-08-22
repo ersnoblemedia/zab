@@ -11,7 +11,7 @@ export async function getUserDashboardData(providerId: string) {
   try {
     const user = await db.user.findUnique({
       where: { 
-        // ✅ Updated: Using the standard 'id' field instead of 'clerkId'
+        //  Updated: Using the standard 'id' field instead of 'clerkId'
         id: providerId 
       },
       include: {

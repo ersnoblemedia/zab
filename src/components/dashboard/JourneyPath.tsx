@@ -6,7 +6,6 @@ import {
   Lock,
   Play,
   Volume2,
-  Sparkles,
   Zap,
   RotateCcw,
   X,
@@ -15,6 +14,7 @@ import {
   BookOpen,
   HelpCircle,
   Flame,
+  Star,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -468,7 +468,7 @@ export default function JourneyPath({ steps, sparks, onStepComplete }: JourneyPa
                         onClick={() => handleCompletePractice(activePracticeStep.id)}
                         className="flex-1 py-3 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2"
                       >
-                        <Sparkles size={14} />
+                        <Zap size={14} className="fill-slate-950" />
                         <span>Complete Step (+{activePracticeStep.xp || 50} XP)</span>
                       </button>
                     </div>
@@ -489,7 +489,7 @@ export default function JourneyPath({ steps, sparks, onStepComplete }: JourneyPa
             exit={{ opacity: 0, y: -20, scale: 0.9 }}
             className="fixed bottom-10 right-10 z-[200] bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 px-6 py-3.5 rounded-2xl shadow-2xl font-black text-sm flex items-center gap-2.5 border border-yellow-200"
           >
-            <Sparkles size={18} className="fill-slate-950" />
+            <Award size={18} className="text-slate-950" />
             <span>Mastery Unlocked! +{awardedXpToast} XP Awarded</span>
           </motion.div>
         )}

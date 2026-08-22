@@ -9,7 +9,6 @@ import {
   Layers,
   Flame,
   Trophy,
-  Sparkles,
   Maximize2,
   Minimize2,
   Play,
@@ -19,6 +18,7 @@ import {
   Award,
   VolumeX,
   Timer,
+  Crown,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PremiumScrollControls } from "@/components/ui/PremiumScrollControls";
@@ -352,7 +352,7 @@ export function FlashCardsCard() {
       playArcadeAudio("combo", nextStreak, soundEnabled);
 
       if (nextStreak % 3 === 0) {
-        setComboToast(`🔥 ${nextStreak}x STREAK COMBO! +${earnedXp} XP`);
+        setComboToast(`${nextStreak}x STREAK COMBO! +${earnedXp} XP`);
         setTimeout(() => setComboToast(null), 1500);
       }
 
@@ -374,7 +374,7 @@ export function FlashCardsCard() {
       triggerParticles();
       playArcadeAudio("mastered", nextStreak, soundEnabled);
 
-      setComboToast(`👑 MASTERED! +${earnedXp} XP`);
+      setComboToast(`MASTERED! +${earnedXp} XP`);
       setTimeout(() => setComboToast(null), 1500);
 
       handleNextCard();
@@ -514,7 +514,7 @@ export function FlashCardsCard() {
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Sparkles size={11} />
+            <Zap size={11} />
             <span>Practice</span>
           </button>
           <button
@@ -708,7 +708,7 @@ export function FlashCardsCard() {
                   <h2 className="text-lg font-black text-white flex items-center gap-2">
                     <span>Yorùbá Vocab Arcade Arena</span>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/30 text-amber-300">
-                      {gameMode === "blitz" ? "⚡ Blitz Challenge" : "🎯 Practice Mode"}
+                      {gameMode === "blitz" ? "Blitz Challenge" : "Practice Mode"}
                     </span>
                   </h2>
                   <p className="text-xs text-slate-400 font-medium">
@@ -838,7 +838,8 @@ export function FlashCardsCard() {
                           </p>
                           {currentCard.culturalNote && (
                             <p className="text-xs font-medium text-slate-300 bg-slate-950/60 p-3 rounded-xl border border-slate-800 max-w-md mx-auto">
-                              💡 {currentCard.culturalNote}
+                              <span className="text-amber-300 font-bold">Cultural Note: </span>
+                              {currentCard.culturalNote}
                             </p>
                           )}
                         </div>
@@ -863,7 +864,7 @@ export function FlashCardsCard() {
                             onClick={(e) => handleGradeCard("mastered", e)}
                             className="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-black transition-all active:scale-95 flex items-center gap-1.5"
                           >
-                            <Sparkles size={12} />
+                            <Award size={12} />
                             <span>3. Master (+30 XP)</span>
                           </button>
                         </div>

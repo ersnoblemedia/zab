@@ -38,7 +38,7 @@ export default function JourneyClientPage({ params }: Props) {
   const [loading, setLoading] = useState(true);
 
   /**
-   * 🔁 Fetch journey data
+   *  Fetch journey data
    */
   const fetchJourney = useCallback(async () => {
     if (!journeyId) return;
@@ -59,14 +59,14 @@ export default function JourneyClientPage({ params }: Props) {
   }, [journeyId]);
 
   /**
-   * 📡 Initial load
+   *  Initial load
    */
   useEffect(() => {
     fetchJourney();
   }, [fetchJourney]);
 
   /**
-   * 🔥 REALTIME SYNC (SSE)
+   *  REALTIME SYNC (SSE)
    * Re-fetches journey whenever backend emits update
    */
   useContentSync(fetchJourney);
